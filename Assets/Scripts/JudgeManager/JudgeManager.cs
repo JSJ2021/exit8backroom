@@ -9,7 +9,7 @@ public class JudgeManager
         RoundResult result = new();
 
         if (decision.Action
-            != (PlayerAction)round.Command.CorrectAction) // 다른행동했을때
+            != round.Command.CorrectAction) // 다른행동했을때
         {
             result.IsSuccess = false;
             result.FailType = FailType.WrongCommand;
@@ -27,16 +27,28 @@ public class JudgeManager
     private RoundResult JudgeAnomaly(RoundData round, PlayerDecision decision)
     {
         RoundResult result = new();
-        if (round.HasAnomaly)
+
+        Debug.Log("이상현상발견됨");
+
+        //if (decision.Action
+        //    != round.Anomaly.CorrectAction) // 다른행동했을때
+        //{
+        //    result.IsSuccess = false;
+        //    result.FailType = FailType.WrongCommand;
+
+        //    return result;
+        //}
+        if (decision.Action
+               == round.Command.CorrectAction)
         {
-            if (decision.Action
-               != round.Anomaly.CorrectAction)
-            {
-                result.IsSuccess = false;
-                result.FailType = FailType.WrongAction;
-            }
+            result.IsSuccess = false;
+            result.FailType = FailType.WrongAction;
+            return result;
         }
 
+
+        Debug.Log(decision.Action.ToString());
+        Debug.Log(round.Anomaly.CorrectAction.ToString());
         result.IsSuccess = true;
         result.FailType = FailType.None;
 

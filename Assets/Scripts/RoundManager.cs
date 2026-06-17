@@ -5,46 +5,21 @@ using UnityEngine;
 
 public class RoundManager : MonoBehaviour
 {
+    [Header("Zone")]
     [SerializeField]
     private ZoneData zone;
 
     private RoundGenerator generator;
+    private JudgeManager judgeManager;
 
     private RoundData currentRound;
-    private JudgeManager judgeManager =
-    new JudgeManager();
-    private void Test(
-    PlayerAction action)
+
+    public GameState State { get; private set; }
+
+    private void PrintRoundInfo()
     {
-        PlayerDecision decision =
-            new PlayerDecision
-            {
-                Action = action,
-                ElapsedTime = 1f
-            };
-
-        RoundResult result =
-            judgeManager.Judge(
-                currentRound,
-                decision);
         Debug.Log(
-    $"Player Action : {action}");
-        Debug.Log(
-            $"Result : {result.IsSuccess}");
-
-        Debug.Log(
-            $"FailType : {result.FailType}");
-    }
-
-    private void Awake()
-    {
-        generator = new RoundGenerator();
-    }
-
-    public void StartRound()
-    {
-        currentRound =
-            generator.Generate(zone);
+            $"========== Round {State.CurrentStep + 1} ==========");
 
         Debug.Log(
             $"Command : {currentRound.Command.DisplayName}");
@@ -56,35 +31,113 @@ public class RoundManager : MonoBehaviour
         }
         else
         {
-            Debug.Log(
-                "Anomaly : None");
+            Debug.Log("Anomaly : None");
         }
-        Debug.Log(
-    $"Command : {currentRound.Command.DisplayName}");
-
-        Debug.Log(
-            $"Correct Action : {currentRound.Command.CorrectAction}");
     }
 
-    private void Start()
+    public void DebugStartRound(
+    EnvironmentData environment,
+    CommandData command,
+    AnomalyData anomaly)
     {
+        currentRound = new RoundData
+        {
+            Environment = environment,
+            Command = command,
+            Anomaly = anomaly
+        };
+
+        PrintRoundInfo();
+    }
+
+    private void OnRoundFail(
+    RoundResult result)
+    {
+        State.FailedCount++;
+
+        Debug.Log(
+            $"FAIL : {result.FailType}");
+    }
+
+    private void OnRoundSuccess()
+    {
+        State.SuccessCount++;
+
+        State.CurrentStep++;
+
+        Debug.Log(
+            $"SUCCESS");
+
         StartRound();
     }
+
+    public void SubmitDecision(
+    PlayerDecision decision)
+    {
+        RoundResult result =
+            judgeManager.Judge(
+                currentRound,
+                decision);
+
+        if (result.IsSuccess)
+        {
+            OnRoundSuccess();
+        }
+        else
+        {
+            OnRoundFail(result);
+        }
+    }
+
+    private void Submit(PlayerAction action)
+    {
+        PlayerDecision decision =
+            new PlayerDecision
+            {
+                Action = action,
+                ElapsedTime = 1f
+            };
+        Debug.Log("유저행동:"+action.ToString());
+        SubmitDecision(decision);
+    }
+
+    private void Awake()
+    {
+        generator = new RoundGenerator();
+        judgeManager = new JudgeManager();
+
+        State = new GameState();
+    }
+
+    public void StartRound()
+    {
+        currentRound =
+            generator.Generate(zone);
+
+        PrintRoundInfo();
+    }
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            Test(PlayerAction.Interact);
+            Debug.Log("1번 입력");
+            Submit(PlayerAction.Interact);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            Test(PlayerAction.Observe);
+            Submit(PlayerAction.Observe);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            Test(PlayerAction.MoveBack);
+            Submit(PlayerAction.MoveBack);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            Submit(PlayerAction.Escape);
         }
     }
 }
