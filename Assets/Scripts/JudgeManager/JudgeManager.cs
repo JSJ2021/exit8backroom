@@ -38,6 +38,15 @@ public class JudgeManager
 
         //    return result;
         //}
+        Debug.Log(decision.Action.ToString());
+        Debug.Log("이상현상 일때 통과가능한 행동: "+round.Anomaly.CorrectAction.ToString()+"\n따라야할 명령: "+ round.Command.CorrectAction);
+        if (decision.Action
+            == round.Anomaly.CorrectAction) // 다른행동했을때
+        {
+            result.IsSuccess = true;
+            result.FailType = FailType.None;
+            return result;
+        }
         if (decision.Action
                == round.Command.CorrectAction)
         {
@@ -45,10 +54,8 @@ public class JudgeManager
             result.FailType = FailType.WrongAction;
             return result;
         }
+        
 
-
-        Debug.Log(decision.Action.ToString());
-        Debug.Log(round.Anomaly.CorrectAction.ToString());
         result.IsSuccess = true;
         result.FailType = FailType.None;
 

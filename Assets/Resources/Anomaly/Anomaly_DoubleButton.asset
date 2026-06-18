@@ -16,5 +16,5 @@ MonoBehaviour:
   DisplayName: "\uBC84\uD2BC\uC774 \uB450 \uAC1C \uC788\uC74C"
   Description: 
   Category: 0
-  CorrectAction: 1
+  CorrectAction: 0
   Prefab: {fileID: 0}

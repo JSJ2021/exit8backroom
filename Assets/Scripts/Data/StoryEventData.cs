@@ -8,7 +8,8 @@ public class StoryEventData : BaseData
 {
     public bool TriggerOnce = true;
 
-    public List<ConditionData> Conditions;
+    public List<ConditionData> Conditions =
+        new();
 
     public string FlagToSet;
 }

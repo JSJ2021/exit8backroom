@@ -16,5 +16,5 @@ MonoBehaviour:
   DisplayName: "\uBB38\uC774 \uC5C6\uC74C"
   Description: 
   Category: 0
-  CorrectAction: 5
+  CorrectAction: 0
   Prefab: {fileID: 0}

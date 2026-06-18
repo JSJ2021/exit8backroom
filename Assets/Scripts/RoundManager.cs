@@ -9,11 +9,13 @@ public class RoundManager : MonoBehaviour
     [SerializeField]
     private ZoneData zone;
 
+    private StoryManager storyManager;
+
     private RoundGenerator generator;
     private JudgeManager judgeManager;
 
     private RoundData currentRound;
-
+    private StatisticsManager statisticsManager;
     public GameState State { get; private set; }
 
     private void PrintRoundInfo()
@@ -53,6 +55,14 @@ public class RoundManager : MonoBehaviour
     private void OnRoundFail(
     RoundResult result)
     {
+        statisticsManager.RecordCommand(
+            currentRound.Command,
+            false);
+
+        statisticsManager.RecordAnomaly(
+            currentRound.Anomaly,
+            false);
+
         State.FailedCount++;
 
         Debug.Log(
@@ -61,12 +71,22 @@ public class RoundManager : MonoBehaviour
 
     private void OnRoundSuccess()
     {
+        statisticsManager.RecordCommand(
+            currentRound.Command,
+            true);
+
+        statisticsManager.RecordAnomaly(
+            currentRound.Anomaly,
+            true);
+
+        storyManager.CheckEvents(
+                State);
+
         State.SuccessCount++;
 
         State.CurrentStep++;
 
-        Debug.Log(
-            $"SUCCESS");
+        Debug.Log("SUCCESS");
 
         StartRound();
     }
@@ -104,7 +124,14 @@ public class RoundManager : MonoBehaviour
     private void Awake()
     {
         generator = new RoundGenerator();
+
         judgeManager = new JudgeManager();
+
+        statisticsManager =
+            FindFirstObjectByType<StatisticsManager>();
+
+        storyManager =
+            FindFirstObjectByType<StoryManager>();
 
         State = new GameState();
     }
