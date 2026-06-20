@@ -21,8 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: BRF_B
-  m_Shader: {fileID: -6465566751694194690, guid: b127e93a87421e14e9a72f08fb30cf25,
-    type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: b127e93a87421e14e9a72f08fb30cf25, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
@@ -99,4 +98,3 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
     - _UV_Tiling: {r: 6, g: 6, b: 0, a: 0}
   m_BuildTextureStacks: []
-  m_AllowLocking: 1
