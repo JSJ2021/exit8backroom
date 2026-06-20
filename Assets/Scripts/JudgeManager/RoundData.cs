@@ -10,6 +10,7 @@ public class RoundData
 
     public AnomalyData Anomaly; // 이상현상
 
+    public bool IsCommandRevealed;
     public bool HasAnomaly
     {
         get

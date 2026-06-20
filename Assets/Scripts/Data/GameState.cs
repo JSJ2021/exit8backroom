@@ -19,4 +19,14 @@ public class GameState
     {
         return flags.Contains(flag);
     }
+
+    public void RemoveFlag(string flag)
+    {
+        flags.Remove(flag);
+    }
+
+    public HashSet<string> GetFlags()
+    {
+        return new HashSet<string>(flags);
+    }
 }

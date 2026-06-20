@@ -8,6 +8,13 @@ public class StoryManager : MonoBehaviour
 
     private HashSet<string> executedEvents = new();
 
+    public IReadOnlyList<StoryEventData>
+    StoryEvents => storyEvents;
+
+    public bool IsExecuted(string id)
+    {
+        return executedEvents.Contains(id);
+    }
     public void CheckEvents(GameState state)
     {
         Debug.Log(
@@ -39,6 +46,14 @@ public class StoryManager : MonoBehaviour
             storyEvent.Id);
     }
 
+    public void DebugExecute(
+    StoryEventData storyEvent,
+    GameState state)
+    {
+        ExecuteStory(
+            storyEvent,
+            state);
+    }
     private void CheckConditions(
     StoryEventData storyEvent,
     GameState state)

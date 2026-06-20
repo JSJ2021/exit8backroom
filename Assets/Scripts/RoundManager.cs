@@ -13,11 +13,20 @@ public class RoundManager : MonoBehaviour
 
     private RoundGenerator generator;
     private JudgeManager judgeManager;
+    private AnomalyController anomalyController;
+    private StatisticsManager statisticsManager;
 
     private RoundData currentRound;
-    private StatisticsManager statisticsManager;
     public GameState State { get; private set; }
 
+
+    public void RevealCommand()
+    {
+        currentRound.IsCommandRevealed = true;
+
+        Debug.Log(
+            $"명령 : {currentRound.Command.DisplayName}");
+    }
     private void PrintRoundInfo()
     {
         Debug.Log(
@@ -94,6 +103,14 @@ public class RoundManager : MonoBehaviour
     public void SubmitDecision(
     PlayerDecision decision)
     {
+        if (!currentRound.IsCommandRevealed)
+        {
+            Debug.Log(
+                "명령을 먼저 확인해야 합니다.");
+
+            return;
+        }
+
         RoundResult result =
             judgeManager.Judge(
                 currentRound,
@@ -127,6 +144,8 @@ public class RoundManager : MonoBehaviour
 
         judgeManager = new JudgeManager();
 
+        anomalyController =
+            FindFirstObjectByType<AnomalyController>();
         statisticsManager =
             FindFirstObjectByType<StatisticsManager>();
 
@@ -140,7 +159,9 @@ public class RoundManager : MonoBehaviour
     {
         currentRound =
             generator.Generate(zone);
-
+        anomalyController.Spawn(
+            currentRound.Anomaly);
+        currentRound.IsCommandRevealed = false;
         PrintRoundInfo();
     }
 
