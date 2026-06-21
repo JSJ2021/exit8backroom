@@ -15,18 +15,31 @@ public class RoundManager : MonoBehaviour
     private JudgeManager judgeManager;
     private AnomalyController anomalyController;
     private StatisticsManager statisticsManager;
+    public RoundData CurrentRound => currentRound;
 
     private RoundData currentRound;
     public GameState State { get; private set; }
-
-
-    public void RevealCommand()
+    [SerializeField]
+    private NoteSpawner noteSpawner;
+    public void MarkCommandRead()
     {
+        if (currentRound == null)
+            return;
+
         currentRound.IsCommandRevealed = true;
 
         Debug.Log(
-            $"명령 : {currentRound.Command.DisplayName}");
+            $"[NOTE] 명령 확인 완료 : {currentRound.Command.DisplayName}");
     }
+
+    public bool HasReadCommand()
+    {
+        if (currentRound == null)
+            return false;
+
+        return currentRound.IsCommandRevealed;
+    }
+
     private void PrintRoundInfo()
     {
         Debug.Log(
@@ -76,6 +89,58 @@ public class RoundManager : MonoBehaviour
 
         Debug.Log(
             $"FAIL : {result.FailType}");
+    }
+
+    public void SpawnNote()
+    {
+        if (currentRound == null)
+            return;
+
+        currentRound.HasNote = true;
+
+        noteSpawner.Spawn();
+    }
+
+    public void RemoveNote()
+    {
+        if (currentRound == null)
+            return;
+
+        currentRound.HasNote = false;
+
+        Debug.Log("[NOTE] 쪽지 제거");
+    }
+
+    public void HideCommand()
+    {
+        if (currentRound == null)
+            return;
+
+        currentRound.IsCommandRevealed = false;
+
+        Debug.Log("[NOTE] 명령 숨김");
+    }
+
+    public void RevealCommand()
+    {
+        if (currentRound == null)
+            return;
+
+        if (!currentRound.HasNote)
+        {
+            Debug.LogWarning(
+                "[NOTE] 읽을 쪽지가 없습니다.");
+
+            return;
+        }
+        if (!currentRound.IsCommandRevealed)
+        {
+            currentRound.IsCommandRevealed = true;
+
+            Debug.Log(
+                $"[NOTE] 최초 확인 : {currentRound.Command.DisplayName}");
+        }
+
     }
 
     private void OnRoundSuccess()
@@ -128,6 +193,13 @@ public class RoundManager : MonoBehaviour
 
     private void Submit(PlayerAction action)
     {
+        if (!currentRound.IsCommandRevealed)
+        {
+            Debug.LogWarning(
+                "쪽지를 먼저 읽어야 합니다.");
+
+            return;
+        }
         PlayerDecision decision =
             new PlayerDecision
             {
@@ -151,18 +223,33 @@ public class RoundManager : MonoBehaviour
 
         storyManager =
             FindFirstObjectByType<StoryManager>();
+        noteSpawner =
+            FindFirstObjectByType<NoteSpawner>();
 
         State = new GameState();
     }
-
+    
     public void StartRound()
     {
         currentRound =
             generator.Generate(zone);
         anomalyController.Spawn(
             currentRound.Anomaly);
+        currentRound.HasNote = true;
         currentRound.IsCommandRevealed = false;
+        noteSpawner.Spawn();
         PrintRoundInfo();
+    }
+
+    public void StartGame()
+    {
+        State.CurrentStep = 1;
+
+        StartRound();
+    }
+    private void Start()
+    {
+        StartGame();
     }
 
     private void Update()

@@ -37,11 +37,19 @@ public class AnomalyController : MonoBehaviour
             return;
         }
 
-        currentInstance =
-            Instantiate(
-                anomaly.Prefab,
-                point.transform.position,
-                point.transform.rotation);
+        if (anomaly.Prefab != null)
+        {
+            currentInstance =
+                Instantiate(
+                    anomaly.Prefab,
+                    point.transform.position,
+                    point.transform.rotation);
+        }
+        else
+        {
+            Debug.LogError(
+                $"Prefab Missing : {anomaly.SpawnId}");
+        }
     }
     private void Awake()
     {

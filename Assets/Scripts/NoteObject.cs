@@ -1,13 +1,32 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class NoteObject : MonoBehaviour
+public class NoteObject :
+    MonoBehaviour,
+    IInteractable
 {
-    public RoundManager RoundManager;
+    private RoundManager roundManager;
+    private CommandPanelUI commandPanel;
+
+    private void Awake()
+    {
+        roundManager =
+            FindFirstObjectByType<RoundManager>();
+
+        commandPanel =
+            FindFirstObjectByType<CommandPanelUI>();
+    }
 
     public void Interact()
     {
-        RoundManager.RevealCommand();
+        Debug.Log("상용작용됨");
+        if (roundManager == null)
+            return;
+
+        if (commandPanel == null)
+            return;
+        Debug.Log("패널과 라운드 매니져존재");
+        commandPanel.Show(
+            roundManager.CurrentRound.Command);
+        roundManager.CurrentRound.IsCommandRevealed = true;
     }
 }

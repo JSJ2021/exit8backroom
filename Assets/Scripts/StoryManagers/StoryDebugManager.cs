@@ -136,6 +136,31 @@ public class StoryDebugManager : MonoBehaviour
             }
         }
 
+        GUILayout.Label(
+    $"Has Note : {roundManager.CurrentRound.HasNote}");
+
+        GUILayout.Label(
+            $"Command Revealed : {roundManager.CurrentRound.IsCommandRevealed}");
+
+        GUILayout.Space(20);
+
+        GUILayout.Label("Note Debug");
+        if (GUILayout.Button("Spawn Note"))
+        {
+            roundManager.SpawnNote();
+        }
+        if (GUILayout.Button("Read Note"))
+        {
+            roundManager.RevealCommand();
+        }
+        if (GUILayout.Button("Hide Command"))
+        {
+            roundManager.HideCommand();
+        }
+        if (GUILayout.Button("Remove Note"))
+        {
+            roundManager.RemoveNote();
+        }
 
         GUILayout.EndScrollView();
 
