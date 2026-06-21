@@ -1164,7 +1164,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ddddddddddddd
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: db0c726a60190774286bad17d1ffd414, type: 2}
   m_sharedMaterial: {fileID: -7558464997553989204, guid: db0c726a60190774286bad17d1ffd414, type: 2}
@@ -1740,11 +1740,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3510278022037134158, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
       propertyPath: cursorLocked
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3510278022037134158, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
       propertyPath: cursorInputForLook
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6415607903976208423, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
       propertyPath: m_LocalPosition.x
