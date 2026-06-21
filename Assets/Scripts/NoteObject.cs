@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class NoteObject :
     MonoBehaviour,
@@ -18,13 +18,16 @@ public class NoteObject :
 
     public void Interact()
     {
-        Debug.Log("»ó¿ëÀÛ¿ëµÊ");
+        Debug.Log("ìƒìš©ì‘ìš©ë¨");
         if (roundManager == null)
             return;
-
+        Debug.Log("ë¼ìš´ë“œ ë§¤ë‹ˆì ¸ì¡´ì¬");
         if (commandPanel == null)
+        {
+            Debug.Log(commandPanel);
             return;
-        Debug.Log("ÆĞ³Î°ú ¶ó¿îµå ¸Å´ÏÁ®Á¸Àç");
+        }
+        Debug.Log("íŒ¨ë„ê³¼ ë¼ìš´ë“œ ë§¤ë‹ˆì ¸ì¡´ì¬");
         commandPanel.Show(
             roundManager.CurrentRound.Command);
         roundManager.CurrentRound.IsCommandRevealed = true;

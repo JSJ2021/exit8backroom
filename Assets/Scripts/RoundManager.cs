@@ -17,6 +17,7 @@ public class RoundManager : MonoBehaviour
     private StatisticsManager statisticsManager;
     public RoundData CurrentRound => currentRound;
 
+
     private RoundData currentRound;
     public GameState State { get; private set; }
     [SerializeField]
@@ -140,6 +141,8 @@ public class RoundManager : MonoBehaviour
             Debug.Log(
                 $"[NOTE] 최초 확인 : {currentRound.Command.DisplayName}");
         }
+        State.FlowState =
+            GameFlowState.ReadingNote;
 
     }
 
@@ -232,9 +235,9 @@ public class RoundManager : MonoBehaviour
     public void StartRound()
     {
         currentRound =
-            generator.Generate(zone);
+            generator.Generate(zone); //
         anomalyController.Spawn(
-            currentRound.Anomaly);
+            currentRound.Anomaly); //이상현상
         currentRound.HasNote = true;
         currentRound.IsCommandRevealed = false;
         noteSpawner.Spawn();
@@ -243,7 +246,7 @@ public class RoundManager : MonoBehaviour
 
     public void StartGame()
     {
-        State.CurrentStep = 1;
+        State.CurrentStep = 0;
 
         StartRound();
     }

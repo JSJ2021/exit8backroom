@@ -10,6 +10,9 @@ public class GameState
 
     private HashSet<string> flags = new();
 
+    public GameFlowState FlowState =
+        GameFlowState.Playing;
+
     public void AddFlag(string flag)
     {
         flags.Add(flag);

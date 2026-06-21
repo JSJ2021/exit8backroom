@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class AnomalyController : MonoBehaviour
@@ -15,7 +15,11 @@ public class AnomalyController : MonoBehaviour
             Destroy(currentInstance);
         }
     }
+    public void Execute(
+        PlayerAction action)
+    {
 
+    }
     public void Spawn(
     AnomalyData anomaly)
     {
