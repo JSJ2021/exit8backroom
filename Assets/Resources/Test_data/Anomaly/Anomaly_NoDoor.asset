@@ -15,6 +15,10 @@ MonoBehaviour:
   Id: ANO_NO_DOOR
   DisplayName: "\uBB38\uC774 \uC5C6\uC74C"
   Description: 
+  DisplayName: "\uBB38\uC774 \uC5C6\uC74C"
   Category: 0
+  Type: 1
+  SpawnId: 
+  TargetId: door
   CorrectAction: 0
   Prefab: {fileID: 0}

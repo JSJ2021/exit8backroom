@@ -194,7 +194,7 @@ public class RoundManager : MonoBehaviour
         }
     }
 
-    private void Submit(PlayerAction action)
+    public void Submit(PlayerAction action)
     {
         if (!currentRound.IsCommandRevealed)
         {
