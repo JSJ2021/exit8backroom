@@ -16,7 +16,7 @@ public class RoundManager : MonoBehaviour
     private AnomalyController anomalyController;
     private StatisticsManager statisticsManager;
     public RoundData CurrentRound => currentRound;
-
+    public RoundUI RoundUI;
 
     private RoundData currentRound;
     public GameState State { get; private set; }
@@ -27,7 +27,15 @@ public class RoundManager : MonoBehaviour
         if (currentRound == null)
             return;
 
+        if (currentRound.IsCommandRevealed == false)
+        {
+            anomalyController.Spawn(
+            currentRound.Anomaly);
+        }
+
         currentRound.IsCommandRevealed = true;
+        State.FlowState =
+            GameFlowState.Playing;
 
         Debug.Log(
             $"[NOTE] 명령 확인 완료 : {currentRound.Command.DisplayName}");
@@ -90,6 +98,7 @@ public class RoundManager : MonoBehaviour
 
         Debug.Log(
             $"FAIL : {result.FailType}");
+        RestartFromFirstRound();
     }
 
     public void SpawnNote()
@@ -136,7 +145,6 @@ public class RoundManager : MonoBehaviour
         }
         if (!currentRound.IsCommandRevealed)
         {
-            currentRound.IsCommandRevealed = true;
 
             Debug.Log(
                 $"[NOTE] 최초 확인 : {currentRound.Command.DisplayName}");
@@ -228,22 +236,30 @@ public class RoundManager : MonoBehaviour
             FindFirstObjectByType<StoryManager>();
         noteSpawner =
             FindFirstObjectByType<NoteSpawner>();
-
+        RoundUI = FindFirstObjectByType<RoundUI>();
         State = new GameState();
     }
     
     public void StartRound()
     {
         currentRound =
-            generator.Generate(zone); //
-        anomalyController.Spawn(
-            currentRound.Anomaly); //이상현상
+            generator.Generate(zone);
         currentRound.HasNote = true;
         currentRound.IsCommandRevealed = false;
         noteSpawner.Spawn();
+        RoundUI.UpdateRound(State.CurrentStep + 1);
         PrintRoundInfo();
     }
+    private void RestartFromFirstRound()
+    {
+        Debug.Log("[ROUND] 틀렸습니다. Round 1부터 다시 시작합니다.");
 
+        anomalyController.ClearCurrent();
+
+        State.CurrentStep = 0;
+
+        StartRound();
+    }
     public void StartGame()
     {
         State.CurrentStep = 0;
@@ -253,29 +269,5 @@ public class RoundManager : MonoBehaviour
     private void Start()
     {
         StartGame();
-    }
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            Debug.Log("1번 입력");
-            Submit(PlayerAction.Interact);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            Submit(PlayerAction.Observe);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            Submit(PlayerAction.MoveBack);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Alpha4))
-        {
-            Submit(PlayerAction.Escape);
-        }
     }
 }

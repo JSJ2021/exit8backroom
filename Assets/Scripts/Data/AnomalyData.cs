@@ -22,7 +22,6 @@ public enum AnomalyType
     menuName = "Game/Anomaly")]
 public class AnomalyData : BaseData // 이상현상
 {
-    public string DisplayName;  
     public AnomalyCategory Category;
     public AnomalyType Type;
     public string SpawnId;
