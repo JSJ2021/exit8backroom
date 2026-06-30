@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PlayerInteractor : MonoBehaviour
 {
@@ -26,11 +26,26 @@ public class PlayerInteractor : MonoBehaviour
             out RaycastHit hit,
             interactDistance))
         {
-            Debug.Log($"Interacting with {hit.collider.name}");
-            if (hit.collider.TryGetComponent(
-                out IInteractable interactable))
+            Debug.Log($"Ray Hit : {hit.collider.name}");
+
+            IInteractable interactable =
+                hit.collider.GetComponent<IInteractable>();
+
+            if (interactable == null)
             {
-                Debug.Log($"Interacting with {hit.collider.name}");
+                interactable =
+                    hit.collider.GetComponentInParent<IInteractable>();
+            }
+
+            if (interactable == null)
+            {
+                interactable =
+                    hit.collider.GetComponentInChildren<IInteractable>();
+            }
+
+            if (interactable != null)
+            {
+                Debug.Log($"Interactable Found : {hit.collider.name}");
                 interactable.Interact();
             }
         }

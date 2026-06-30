@@ -16,5 +16,7 @@ public enum PlayerAction
 
     MoveBack,
 
+    Anomaly,
+
     Escape
 }

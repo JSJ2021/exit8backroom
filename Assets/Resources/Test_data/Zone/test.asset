@@ -20,4 +20,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a95eca54220f5c54da885d411e614b2f, type: 2}
   AvailableAnomalies:
   - {fileID: 11400000, guid: aa2437458b4db0f4eada3e2058782a99, type: 2}
-  - {fileID: 11400000, guid: 12d0f8c871844d34ba1c1cf3596e8c3c, type: 2}
