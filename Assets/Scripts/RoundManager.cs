@@ -26,7 +26,6 @@ public class RoundManager : MonoBehaviour
     {
         if (currentRound == null)
             return;
-
         if (currentRound.IsCommandRevealed == false)
         {
             anomalyController.Spawn(

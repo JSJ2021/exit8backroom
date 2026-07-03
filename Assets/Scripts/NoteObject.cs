@@ -30,6 +30,5 @@ public class NoteObject :
         Debug.Log("패널과 라운드 매니져존재");
         commandPanel.Show(
             roundManager.CurrentRound.Command);
-        roundManager.CurrentRound.IsCommandRevealed = true;
     }
 }
