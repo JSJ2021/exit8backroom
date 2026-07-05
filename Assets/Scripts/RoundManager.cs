@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -16,12 +17,15 @@ public class RoundManager : MonoBehaviour
     private AnomalyController anomalyController;
     private StatisticsManager statisticsManager;
     public RoundData CurrentRound => currentRound;
-    public RoundUI RoundUI;
+    public RoundUI roundUI;
 
     private RoundData currentRound;
     public GameState State { get; private set; }
     [SerializeField]
     private NoteSpawner noteSpawner;
+    private float elapsedTime;
+    private bool isTimerRunning;
+    private bool isRoundEnded;
     public void MarkCommandRead()
     {
         if (currentRound == null)
@@ -30,14 +34,15 @@ public class RoundManager : MonoBehaviour
         {
             anomalyController.Spawn(
             currentRound.Anomaly);
+            State.FlowState =
+                GameFlowState.Playing;
+            elapsedTime = 0f;
+            isTimerRunning = true;
+            Debug.Log(
+                $"[NOTE] 명령 확인 완료 : {currentRound.Command.DisplayName}");
         }
 
         currentRound.IsCommandRevealed = true;
-        State.FlowState =
-            GameFlowState.Playing;
-
-        Debug.Log(
-            $"[NOTE] 명령 확인 완료 : {currentRound.Command.DisplayName}");
     }
 
     public bool HasReadCommand()
@@ -81,7 +86,29 @@ public class RoundManager : MonoBehaviour
 
         PrintRoundInfo();
     }
+    private void UpdateTimer()
+    {
+        if (!isTimerRunning)
+            return;
 
+        if (isRoundEnded)
+            return;
+
+        if (currentRound == null)
+            return;
+
+        if (State.FlowState != GameFlowState.Playing)
+            return;
+
+        elapsedTime += Time.deltaTime;
+
+        roundUI.UpdateTimer(currentRound.Command.TimeLimit - elapsedTime);
+
+        if (elapsedTime >= currentRound.Command.TimeLimit)
+        {
+            HandleTimeout();
+        }
+    }
     private void OnRoundFail(
     RoundResult result)
     {
@@ -190,7 +217,14 @@ public class RoundManager : MonoBehaviour
             judgeManager.Judge(
                 currentRound,
                 decision);
-
+        if (!result.IsSuccess &&
+            result.FailType == FailType.None)
+        {
+            Debug.Log("[ROUND] 금지 행동이 아니므로 판정 보류");
+            return;
+        }
+        isRoundEnded = true;
+        isTimerRunning = false;
         if (result.IsSuccess)
         {
             OnRoundSuccess();
@@ -210,16 +244,43 @@ public class RoundManager : MonoBehaviour
 
             return;
         }
-        PlayerDecision decision =
-            new PlayerDecision
-            {
-                Action = action,
-                ElapsedTime = 1f
-            };
+        PlayerDecision decision = new PlayerDecision
+        {
+            Action = action,
+            ElapsedTime = elapsedTime,
+            IsTimeout = false
+        };
+
         Debug.Log("유저행동:"+action.ToString());
         SubmitDecision(decision);
     }
+    private void HandleTimeout()
+    {
+        if (isRoundEnded)
+            return;
 
+        isRoundEnded = true;
+        isTimerRunning = false;
+
+        if (currentRound.Command.TimeoutResult == TimeoutResult.Success)
+        {
+            Debug.Log("[SUCCESS] 시간 버티기 성공");
+
+            OnRoundSuccess();
+        }
+        else
+        {
+            Debug.Log("[FAIL] 시간 초과");
+
+            RoundResult result = new RoundResult
+            {
+                IsSuccess = false,
+                FailType = FailType.Timeout
+            };
+
+            OnRoundFail(result);
+        }
+    }
     private void Awake()
     {
         generator = new RoundGenerator();
@@ -235,7 +296,7 @@ public class RoundManager : MonoBehaviour
             FindFirstObjectByType<StoryManager>();
         noteSpawner =
             FindFirstObjectByType<NoteSpawner>();
-        RoundUI = FindFirstObjectByType<RoundUI>();
+        roundUI = FindFirstObjectByType<RoundUI>();
         State = new GameState();
     }
     
@@ -245,8 +306,11 @@ public class RoundManager : MonoBehaviour
             generator.Generate(zone);
         currentRound.HasNote = true;
         currentRound.IsCommandRevealed = false;
+        elapsedTime = 0f;
+        isTimerRunning = false;
+        isRoundEnded = false;
         noteSpawner.Spawn();
-        RoundUI.UpdateRound(State.CurrentStep + 1);
+        roundUI.UpdateRound(State.CurrentStep + 1);
         PrintRoundInfo();
     }
     private void RestartFromFirstRound()
@@ -268,5 +332,10 @@ public class RoundManager : MonoBehaviour
     private void Start()
     {
         StartGame();
+    }
+
+    private void Update()
+    {
+        UpdateTimer();
     }
 }

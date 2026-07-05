@@ -8,5 +8,7 @@ public class PlayerDecision
 
     public bool DetectedAnomaly;
 
+    public bool IsTimeout;
+
     public float ElapsedTime;
 }

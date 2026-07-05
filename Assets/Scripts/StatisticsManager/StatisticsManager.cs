@@ -8,22 +8,16 @@ public class StatisticsManager : MonoBehaviour
 
     private Dictionary<string, AnomalyStat>
         anomalyStats = new();
-    public void RecordCommand(
-    CommandData command,
-    bool success)
+    public void RecordCommand(CommandData command, bool success)
     {
-        if (!commandStats.TryGetValue(
-                command.Id,
-                out CommandStat stat))
+        if (!commandStats.TryGetValue(command.Id,out CommandStat stat))
         {
             stat = new CommandStat
             {
                 CommandId = command.Id
             };
 
-            commandStats.Add(
-                command.Id,
-                stat);
+            commandStats.Add(command.Id, stat);
         }
 
         stat.AppearCount++;
@@ -34,25 +28,19 @@ public class StatisticsManager : MonoBehaviour
             stat.FailCount++;
     }
 
-    public void RecordAnomaly(
-    AnomalyData anomaly,
-    bool success)
+    public void RecordAnomaly(AnomalyData anomaly, bool success)
     {
         if (anomaly == null)
             return;
 
-        if (!anomalyStats.TryGetValue(
-                anomaly.Id,
-                out AnomalyStat stat))
+        if (!anomalyStats.TryGetValue(anomaly.Id, out AnomalyStat stat))
         {
             stat = new AnomalyStat
             {
                 AnomalyId = anomaly.Id
             };
 
-            anomalyStats.Add(
-                anomaly.Id,
-                stat);
+            anomalyStats.Add(anomaly.Id, stat);
         }
 
         stat.AppearCount++;

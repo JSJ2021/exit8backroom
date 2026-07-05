@@ -3,12 +3,12 @@ using UnityEngine;
 public class NoteSpawner : MonoBehaviour
 {
     [SerializeField]
-    private NoteObject notePrefab;
+    private GameObject notePrefab;
 
     [SerializeField]
     private Transform spawnPoint;
 
-    private NoteObject currentNote;
+    private GameObject currentNote;
 
     public bool HasNote => currentNote != null;
 
@@ -29,7 +29,7 @@ public class NoteSpawner : MonoBehaviour
     {
         if (currentNote != null)
         {
-            Destroy(currentNote.gameObject);
+            Destroy(currentNote);
 
             currentNote = null;
         }

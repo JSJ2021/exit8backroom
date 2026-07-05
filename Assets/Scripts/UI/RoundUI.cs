@@ -5,12 +5,17 @@ public class RoundUI : MonoBehaviour
 {
     [SerializeField]
     private TMP_Text roundText;
+    [SerializeField]
+    private TMP_Text timerText;
 
-    private void Awake()
+    public void UpdateTimer(float remainingTime)
     {
-        roundText = GetComponent<TMP_Text>();
-    }
+        remainingTime =
+            Mathf.Max(0f, remainingTime);
 
+        timerText.text =
+            $"Time : {remainingTime}";
+    }
     public void UpdateRound(
         int round)
     {
