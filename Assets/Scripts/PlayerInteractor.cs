@@ -1,18 +1,33 @@
 ﻿using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerInteractor : MonoBehaviour
 {
     [SerializeField]
     private float interactDistance = 3f;
 
-    private void Update()
+    public bool IsInteracting { get; private set; }
+
+    //private void Update()
+    //{
+    //    if (Input.GetKeyDown(KeyCode.E))
+    //    {
+    //        TryInteract();
+    //    }
+    //}
+    public void OnInteract(InputValue value)
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        IsInteracting = value.isPressed;
+        if (value.isPressed)
         {
             TryInteract();
+            Debug.Log("Interact button pressed");
+        }
+        else
+        {
+            Debug.Log("Interact button released");
         }
     }
-
     private void TryInteract()
     {
         Camera cam = Camera.main;
