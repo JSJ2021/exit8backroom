@@ -1738,6 +1738,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   interactDistance: 3
+--- !u!114 &1597786961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1597786945}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea3ae554e7153374f94043e95cf85802, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveAction: {fileID: -3552364970006637457, guid: 4419d82f33d36e848b3ed5af4c8da37e, type: 3}
+  sprintAction: {fileID: -8750674506638915993, guid: 4419d82f33d36e848b3ed5af4c8da37e, type: 3}
+  jumpAction: {fileID: -1916377846673030204, guid: 4419d82f33d36e848b3ed5af4c8da37e, type: 3}
+  interactAction: {fileID: 1504857103581754543, guid: 4419d82f33d36e848b3ed5af4c8da37e, type: 3}
+  moveDeadZone: 0.1
+  lookDeadZone: 0.1
 --- !u!1 &1666273650
 GameObject:
   m_ObjectHideFlags: 0
@@ -2354,6 +2372,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1447201105959989256, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1597786953}
+    - targetCorrespondingSourceObject: {fileID: 1447201105959989256, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1597786961}
   m_SourcePrefab: {fileID: 100100000, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
 --- !u!4 &3878339753992136102 stripped
 Transform:
