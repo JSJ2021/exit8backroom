@@ -40,15 +40,16 @@ Material:
     - _Blur: 0
     - _Brightness: 2
     - _Noise: 1
-    - _Noise_Move: 0
-    - _Noise_Power: -0.03
+    - _Noise_Move: 1
+    - _Noise_Power: -0.05
     - _Opacity: 1
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _ReceiveShadows: 1
     - _Reversal: 0
     - _Saturation: 1
-    - _Step_Max: 4
-    - _Step_Min: 0.7
+    - _Step_Max: 3
+    - _Step_Min: -0.55
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []
