@@ -18,7 +18,8 @@ public class RoundManager : MonoBehaviour
     private StatisticsManager statisticsManager;
     public RoundData CurrentRound => currentRound;
     public RoundUI roundUI;
-
+    [SerializeField]
+    private CommandObjectController commandObjectController;
     private RoundData currentRound;
     public GameState State { get; private set; }
     [SerializeField]
@@ -32,8 +33,11 @@ public class RoundManager : MonoBehaviour
             return;
         if (currentRound.IsCommandRevealed == false)
         {
+            commandObjectController.Apply(
+                currentRound.Command);
+            anomalyController.RefreshRegistries();
             anomalyController.Spawn(
-            currentRound.Anomaly);
+                currentRound.Anomaly);
             State.FlowState =
                 GameFlowState.Playing;
             elapsedTime = 0f;
@@ -289,6 +293,8 @@ public class RoundManager : MonoBehaviour
 
         anomalyController =
             FindFirstObjectByType<AnomalyController>();
+        commandObjectController =
+            FindFirstObjectByType<CommandObjectController>();
         statisticsManager =
             FindFirstObjectByType<StatisticsManager>();
 
@@ -302,6 +308,12 @@ public class RoundManager : MonoBehaviour
     
     public void StartRound()
     {
+        anomalyController.ClearCurrent();
+
+        commandObjectController.ClearCurrent();
+
+        anomalyController.RefreshRegistries();
+
         currentRound =
             generator.Generate(zone);
         currentRound.HasNote = true;

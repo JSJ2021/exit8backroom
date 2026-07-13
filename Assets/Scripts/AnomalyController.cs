@@ -3,22 +3,27 @@ using UnityEngine;
 
 public class AnomalyController : MonoBehaviour
 {
-    private Dictionary<string, AnomalySpawnPoint>
-        spawnPoints = new();
+
     private Dictionary<string, AnomalyTarget>
         targets = new();
+
     private readonly List<GameObject>
-    disabledObjects = new();
-    private GameObject currentInstance;
+        spawnedObjects = new();
+
+    private readonly List<GameObject>
+        disabledObjects = new();
 
     public void ClearCurrent()
     {
-        if (currentInstance != null)
+        foreach (var obj in spawnedObjects)
         {
-            Destroy(currentInstance);
-
-            currentInstance = null;
+            if (obj != null)
+            {
+                Destroy(obj);
+            }
         }
+
+        spawnedObjects.Clear();
 
         foreach (var obj in disabledObjects)
         {
@@ -30,65 +35,9 @@ public class AnomalyController : MonoBehaviour
 
         disabledObjects.Clear();
     }
-    public void Execute(
-        PlayerAction action)
-    {
-
-    }
-
-    private void DisableObject(
-    AnomalyData anomaly)
-    {
-        if (!targets.TryGetValue(
-            anomaly.TargetId,
-            out var target))
-        {
-            return;
-        }
-
-        target.gameObject.SetActive(false);
-
-        disabledObjects.Add(
-            target.gameObject);
-    }
-
-    private void SpawnPrefab(
-    AnomalyData anomaly)
-    {
-        if (!spawnPoints.TryGetValue(
-            anomaly.SpawnId,
-            out var point))
-        {
-            Debug.LogError(
-                $"Spawn Point Missing : {anomaly.SpawnId}");
-
-            return;
-        }
-
-        currentInstance =
-            Instantiate(
-                anomaly.Prefab,
-                point.transform.position,
-                point.transform.rotation);
-    }
-    private void EnableObject(
-    AnomalyData anomaly)
-    {
-        if (!targets.TryGetValue(
-            anomaly.TargetId,
-            out var target))
-        {
-            Debug.LogError(
-                $"Target Missing : {anomaly.TargetId}");
-
-            return;
-        }
-
-        target.gameObject.SetActive(true);
-    }
 
     public void Spawn(
-    AnomalyData anomaly)
+        AnomalyData anomaly)
     {
         ClearCurrent();
 
@@ -108,29 +57,201 @@ public class AnomalyController : MonoBehaviour
             case AnomalyType.EnableObject:
                 EnableObject(anomaly);
                 break;
+
+            case AnomalyType.ReplaceObject:
+                ReplaceObject(anomaly);
+                break;
         }
     }
+
+    private void SpawnPrefab(
+        AnomalyData anomaly)
+    {
+        string targetId =
+            GetTargetId(anomaly);
+        if (anomaly.Prefab == null)
+        {
+            Debug.LogError(
+                $"[ANOMALY] Prefab Missing : {anomaly.DisplayName}");
+
+            return;
+        }
+
+        if (!targets.TryGetValue(
+            targetId,
+            out var point))
+        {
+            Debug.LogError(
+                $"[ANOMALY] Spawn Point Missing : {anomaly.TargetId}");
+
+            return;
+        }
+
+        GameObject instance =
+            Instantiate(
+                anomaly.Prefab,
+                point.transform.position,
+                point.transform.rotation);
+
+        spawnedObjects.Add(instance);
+    }
+
+    private void DisableObject(
+        AnomalyData anomaly)
+    {
+        string targetId =
+            GetTargetId(anomaly);
+
+        if (!targets.TryGetValue(
+            targetId,
+            out var target))
+        {
+            Debug.LogError(
+                $"[ANOMALY] Target Missing : {targetId}");
+
+            return;
+        }
+
+        target.gameObject.SetActive(false);
+
+        disabledObjects.Add(
+            target.gameObject);
+    }
+
+    private void EnableObject(
+        AnomalyData anomaly)
+    {
+        string targetId =
+            GetTargetId(anomaly);
+
+        if (!targets.TryGetValue(
+            targetId,
+            out var target))
+        {
+            Debug.LogError(
+                $"[ANOMALY] Target Missing : {targetId}");
+
+            return;
+        }
+
+        target.gameObject.SetActive(true);
+    }
+
+    private void ReplaceObject(
+        AnomalyData anomaly)
+    {
+        string targetId =
+            GetTargetId(anomaly);
+
+        if (!targets.TryGetValue(
+            targetId,
+            out var target))
+        {
+            Debug.LogError(
+                $"[ANOMALY] Target Missing : {targetId}");
+
+            return;
+        }
+
+        if (anomaly.Prefab == null)
+        {
+            Debug.LogError(
+                $"[ANOMALY] Replace Prefab Missing : {anomaly.DisplayName}");
+
+            return;
+        }
+
+        Transform targetTransform =
+            target.transform;
+
+        GameObject replacement =
+            Instantiate(
+                anomaly.Prefab,
+                targetTransform.position,
+                targetTransform.rotation,
+                targetTransform.parent);
+
+        spawnedObjects.Add(replacement);
+
+        target.gameObject.SetActive(false);
+
+        disabledObjects.Add(
+            target.gameObject);
+
+        Debug.Log(
+            $"[ANOMALY] Replace Object : {targetId} -> {anomaly.Prefab.name}");
+    }
+
+    private string GetTargetId(
+        AnomalyData anomaly)
+    {
+        if (anomaly.UseRandomTarget &&
+            anomaly.RandomTargetIds != null &&
+            anomaly.RandomTargetIds.Count > 0)
+        {
+            int index =
+                Random.Range(
+                    0,
+                    anomaly.RandomTargetIds.Count);
+
+            string selectedId =
+                anomaly.RandomTargetIds[index];
+
+            Debug.Log(
+                $"[ANOMALY] Random Target Selected : {selectedId}");
+
+            return selectedId;
+        }
+
+        return anomaly.TargetId;
+    }
+
     private void Awake()
     {
-        var points =
-            FindObjectsByType<AnomalySpawnPoint>(
-                FindObjectsSortMode.None);
+        RefreshRegistries();
+    }
 
-        foreach (var point in points)
-        {
-            spawnPoints.Add(
-                point.SpawnId,
-                point);
-        }
+    public void RefreshRegistries()
+    {
+        RefreshTargets();
+    }
+    private void RefreshTargets()
+    {
+        targets.Clear();
+
         var targetObjects =
             FindObjectsByType<AnomalyTarget>(
-        FindObjectsSortMode.None);
+                FindObjectsInactive.Include,
+                FindObjectsSortMode.None);
 
         foreach (var target in targetObjects)
         {
-            targets.Add(
-                target.TargetId,
-                target);
+            if (string.IsNullOrWhiteSpace(target.TargetId))
+                continue;
+
+            if (!targets.TryAdd(target.TargetId, target))
+            {
+                AnomalyTarget current =
+                    targets[target.TargetId];
+
+                bool currentActive =
+                    current.gameObject.activeInHierarchy;
+
+                bool newActive =
+                    target.gameObject.activeInHierarchy;
+
+                // 같은 TargetId가 여러 개 있으면
+                // 비활성 오브젝트보다 활성 오브젝트를 우선 사용
+                if (!currentActive && newActive)
+                {
+                    targets[target.TargetId] = target;
+                }
+                else if (currentActive == newActive)
+                {
+                    Debug.LogWarning(
+                        $"[ANOMALY] Duplicate TargetId : {target.TargetId}");
+                }
+            }
         }
     }
 }

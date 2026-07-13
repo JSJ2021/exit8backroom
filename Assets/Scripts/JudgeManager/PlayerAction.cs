@@ -14,6 +14,10 @@ public enum PlayerAction
 
     MoveForward,
 
+    OpenRedDoor,
+    OpenWhiteDoor,
+    OpenGreenDoor,
+
     MoveBack,
 
     Run,

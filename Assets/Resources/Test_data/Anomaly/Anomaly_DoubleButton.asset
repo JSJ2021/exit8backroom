@@ -15,10 +15,12 @@ MonoBehaviour:
   Id: ANO_DOUBLE_BUTTON
   DisplayName: "\uBC84\uD2BC\uC774 \uB450 \uAC1C \uC788\uC74C"
   Description: 
-  DisplayName: "\uBC84\uD2BC\uC774 \uB450 \uAC1C \uC788\uC74C"
   Category: 0
   Type: 0
-  SpawnId: Button
   TargetId: 
   CorrectAction: 0
+  UseRandomTarget: 1
+  RandomTargetIds:
+  - Button
+  - Button1
   Prefab: {fileID: 8151256420835701622, guid: e89b793e0db62db46a62b13080739b93, type: 3}

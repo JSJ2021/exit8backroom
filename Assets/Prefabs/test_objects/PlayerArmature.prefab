@@ -395,6 +395,7 @@ GameObject:
   - component: {fileID: 8090412713805312551}
   - component: {fileID: 3510278022037134158}
   - component: {fileID: 123952267849973172}
+  - component: {fileID: 5157868286006986480}
   m_Layer: 8
   m_Name: PlayerArmature
   m_TagString: Player
@@ -545,6 +546,7 @@ MonoBehaviour:
   look: {x: 0, y: 0}
   jump: 0
   sprint: 0
+  Interact: 0
   analogMovement: 1
   cursorLocked: 1
   cursorInputForLook: 1
@@ -646,6 +648,19 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &5157868286006986480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447201105959989256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0deb95c02610ded4c9da87162d8918de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactDistance: 3
 --- !u!1 &1493669142199480413
 GameObject:
   m_ObjectHideFlags: 0

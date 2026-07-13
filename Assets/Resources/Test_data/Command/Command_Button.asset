@@ -16,4 +16,10 @@ MonoBehaviour:
   DisplayName: "\uBC84\uD2BC \uB204\uB974\uAE30"
   Description: 
   CorrectAction: 2
+  RuleType: 0
+  ForbiddenAction: 0
   TimeLimit: 10
+  TimeoutResult: 0
+  ObjectType: 1
+  TargetId: Button
+  Prefab: {fileID: 8151256420835701622, guid: e89b793e0db62db46a62b13080739b93, type: 3}

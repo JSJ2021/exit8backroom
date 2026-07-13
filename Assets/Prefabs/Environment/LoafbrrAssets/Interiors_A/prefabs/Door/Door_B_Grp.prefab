@@ -127,6 +127,8 @@ GameObject:
   - component: {fileID: 8254315621182263990}
   - component: {fileID: 4842839962928950481}
   - component: {fileID: 3866013639303733644}
+  - component: {fileID: 4860930944920547907}
+  - component: {fileID: 384785826730345051}
   m_Layer: 0
   m_Name: Door_B_Frame
   m_TagString: Untagged
@@ -222,6 +224,32 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1167499203758179038, guid: efd7a9b8104d825438596dfd274cb6de, type: 3}
+--- !u!114 &4860930944920547907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4898640820780189113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 835ccd6ba1aabf746bd6b307971c87e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TargetId: Door_
+--- !u!114 &384785826730345051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4898640820780189113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b9e3c673bcc1ae47a2040de793c9065, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TargetId: Door_
 --- !u!1 &7608321142951871107
 GameObject:
   m_ObjectHideFlags: 0

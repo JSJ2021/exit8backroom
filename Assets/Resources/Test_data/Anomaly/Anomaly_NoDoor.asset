@@ -15,10 +15,10 @@ MonoBehaviour:
   Id: ANO_NO_DOOR
   DisplayName: "\uBB38\uC774 \uC5C6\uC74C"
   Description: 
-  DisplayName: "\uBB38\uC774 \uC5C6\uC74C"
   Category: 0
-  Type: 1
-  SpawnId: 
-  TargetId: door
+  Type: 3
+  TargetId: blodyDoor
   CorrectAction: 0
-  Prefab: {fileID: 0}
+  UseRandomTarget: 0
+  RandomTargetIds: []
+  Prefab: {fileID: 770841304550234986, guid: 1acc8e3d527e8e04f957634499f5727f, type: 3}

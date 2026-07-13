@@ -8,6 +8,7 @@ public class DoorObject : MonoBehaviour ,IInteractable
     public RoundManager roundManager;
     public void Interact()
     {
+        Debug.Log("상용작용됨" + playerAction.ToString());
         roundManager.Submit(playerAction);
     }
 
