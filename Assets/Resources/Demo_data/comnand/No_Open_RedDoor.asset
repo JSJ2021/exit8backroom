@@ -23,3 +23,8 @@ MonoBehaviour:
   ObjectType: 4
   TargetId: Door_3
   Prefab: {fileID: 770841304550234986, guid: 1acc8e3d527e8e04f957634499f5727f, type: 3}
+  UseCustomExit: 1
+  ExitCreateType: 1
+  ExitSpawnId: Door_3
+  ExitTargetId: Door_3
+  ExitPrefabOverride: {fileID: 8241207817815033026, guid: db2356db94861bd4e9a48bb9b3a820ba, type: 3}

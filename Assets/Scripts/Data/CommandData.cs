@@ -8,10 +8,10 @@ public enum CommandObjectType
     EnableObject,
     ReplaceObject
 }
-public enum ExitOpenMode
+public enum ExitCreateType
 {
-    OpenOnCommandComplete, // 명령 성공 후 열림
-    OpenImmediately        // 처음부터 열려 있음
+    SpawnPrefab,
+    ReplaceObject
 }
 [CreateAssetMenu(
     fileName = "Command",
@@ -33,12 +33,14 @@ public class CommandData : BaseData
     public string TargetId;
 
     public GameObject Prefab;
-    [Header("명령 수행 오브젝트")]
-    public GameObject CommandObjectPrefab;
+    [Header("Exit Setting")]
+    public bool UseCustomExit;
 
-    // 비어 있으면 모든 CommandTarget 중 선택
-    public string CommandTargetGroupId;
+    public ExitCreateType ExitCreateType;
 
-    [Header("출구")]
-    public ExitOpenMode ExitOpenMode;
+    public string ExitSpawnId;
+
+    public string ExitTargetId;
+
+    public GameObject ExitPrefabOverride;
 }

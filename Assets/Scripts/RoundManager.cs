@@ -24,6 +24,8 @@ public class RoundManager : MonoBehaviour
     public GameState State { get; private set; }
     [SerializeField]
     private NoteSpawner noteSpawner;
+    [SerializeField]
+    private ExitController exitController;
     private float elapsedTime;
     private bool isTimerRunning;
     private bool isRoundEnded;
@@ -44,6 +46,12 @@ public class RoundManager : MonoBehaviour
             isTimerRunning = true;
             Debug.Log(
                 $"[NOTE] 명령 확인 완료 : {currentRound.Command.DisplayName}");
+            if (currentRound.HasAnomaly &&
+                currentRound.Anomaly.Timing == AnomalyTiming.OnCommandStart)
+            {
+                anomalyController.Spawn(
+                    currentRound.Anomaly);
+            }
         }
 
         currentRound.IsCommandRevealed = true;
@@ -183,27 +191,47 @@ public class RoundManager : MonoBehaviour
             GameFlowState.ReadingNote;
 
     }
+    private void ClearRoundObjectsBeforeExit()
+    {
+        // 현재 라운드 중 발생한 이상현상 제거
+        anomalyController.ClearCurrent();
 
+        // 현재 라운드 명령으로 생성/변경된 오브젝트 복구
+        commandObjectController.ClearCurrent();
+
+        // 오브젝트 상태가 바뀌었으니 다시 등록
+        anomalyController.RefreshRegistries();
+
+        Debug.Log("[ROUND] 명령 오브젝트 / 이상현상 오브젝트 초기화 완료");
+    }
     private void OnRoundSuccess()
     {
-        statisticsManager.RecordCommand(
-            currentRound.Command,
-            true);
-
-        statisticsManager.RecordAnomaly(
-            currentRound.Anomaly,
-            true);
-
-        storyManager.CheckEvents(
-                State);
-
         State.SuccessCount++;
-
         State.CurrentStep++;
 
-        Debug.Log("SUCCESS");
+        isTimerRunning = false;
+        isRoundEnded = true;
 
-        StartRound();
+        // 핵심:
+        // 출구 생성 전에 명령/이상현상 오브젝트 정리
+        ClearRoundObjectsBeforeExit();  
+
+        // 현재 CommandData 기준으로 출구 생성 또는 교체
+        exitController.ApplyExit(
+            currentRound.Command);
+
+        // 방금 생성된 출구를 이상현상 대상으로 등록
+        anomalyController.RefreshRegistries();
+
+        // 출구 생성 시점 이상현상이 있다면 적용
+        if (currentRound.HasAnomaly &&
+            currentRound.Anomaly.Timing == AnomalyTiming.OnExitSpawn)
+        {
+            anomalyController.Spawn(
+                currentRound.Anomaly);
+        }
+
+        Debug.Log("[ROUND] 성공. 라운드 오브젝트 정리 후 출구 생성 완료");
     }
 
     public void SubmitDecision(
@@ -303,6 +331,8 @@ public class RoundManager : MonoBehaviour
         noteSpawner =
             FindFirstObjectByType<NoteSpawner>();
         roundUI = FindFirstObjectByType<RoundUI>();
+        exitController =
+            FindFirstObjectByType<ExitController>();
         State = new GameState();
     }
     
@@ -311,6 +341,8 @@ public class RoundManager : MonoBehaviour
         anomalyController.ClearCurrent();
 
         commandObjectController.ClearCurrent();
+
+        exitController.ClearExit();
 
         anomalyController.RefreshRegistries();
 
@@ -324,6 +356,19 @@ public class RoundManager : MonoBehaviour
         noteSpawner.Spawn();
         roundUI.UpdateRound(State.CurrentStep + 1);
         PrintRoundInfo();
+    }
+
+    public void GoToNextRound()
+    {
+        if (!isRoundEnded)
+        {
+            Debug.LogWarning("[ROUND] 아직 출구를 사용할 수 없습니다.");
+            return;
+        }
+
+        Debug.Log("[ROUND] 출구 진입. 다음 라운드 시작");
+
+        StartRound();
     }
     private void RestartFromFirstRound()
     {

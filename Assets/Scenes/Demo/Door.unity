@@ -891,6 +891,24 @@ Light:
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+--- !u!1 &381184094 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4898640820780189113, guid: ee88be6b8798f7149a72f257fdc25c4f, type: 3}
+  m_PrefabInstance: {fileID: 630549397}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &381184101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 381184094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c850395263c2374da7ae07ea9052ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TargetId: Door_0
 --- !u!1001 &386661882
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1631,7 +1649,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6766004289699270242, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2128990011}
   m_SourcePrefab: {fileID: 100100000, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
 --- !u!1001 &630549397
 PrefabInstance:
@@ -1699,7 +1720,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2970252812051277840, guid: ee88be6b8798f7149a72f257fdc25c4f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1646980887}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4898640820780189113, guid: ee88be6b8798f7149a72f257fdc25c4f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 381184101}
   m_SourcePrefab: {fileID: 100100000, guid: ee88be6b8798f7149a72f257fdc25c4f, type: 3}
 --- !u!4 &630549398 stripped
 Transform:
@@ -5153,6 +5177,24 @@ Light:
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+--- !u!1 &1706972744 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4898640820780189113, guid: ee88be6b8798f7149a72f257fdc25c4f, type: 3}
+  m_PrefabInstance: {fileID: 2106028426}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1706972751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706972744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c850395263c2374da7ae07ea9052ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TargetId: Door_3
 --- !u!1001 &1736127470
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6169,7 +6211,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2970252812051277840, guid: ee88be6b8798f7149a72f257fdc25c4f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 574747420}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4898640820780189113, guid: ee88be6b8798f7149a72f257fdc25c4f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1706972751}
   m_SourcePrefab: {fileID: 100100000, guid: ee88be6b8798f7149a72f257fdc25c4f, type: 3}
 --- !u!4 &2106028427 stripped
 Transform:
@@ -6187,6 +6232,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58262ecdc228ead48befb86db2559cfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &2128990010 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6766004289699270242, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+  m_PrefabInstance: {fileID: 620001201}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2128990011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2128990010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6990a41d8644b1d4fb54af185d2bdc46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  exitCreateType: 1
+  exitPrefab: {fileID: 8241207817815033026, guid: db2356db94861bd4e9a48bb9b3a820ba, type: 3}
+  spawnId: DefaultExit
+  targetId: MainExitTarget
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

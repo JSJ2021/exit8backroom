@@ -17,5 +17,6 @@ MonoBehaviour:
   Description: 
   AvailableCommands:
   - {fileID: 11400000, guid: c9b4f82a81f30954cbaf361fd7c1ca54, type: 2}
+  - {fileID: 11400000, guid: b80a355e2185680429dfc4065af30ac6, type: 2}
   AvailableAnomalies:
   - {fileID: 11400000, guid: 516375229bc10a94bb8661446ba7c6fc, type: 2}
