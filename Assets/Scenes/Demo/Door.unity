@@ -1626,6 +1626,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3180402052425241286, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: exitPrefab
+      value: 
+      objectReference: {fileID: 770841304550234986, guid: c343c79165376b54094130b905d80365, type: 3}
     - target: {fileID: 6766004289699270242, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
       propertyPath: m_Name
       value: GameObject
@@ -1649,10 +1653,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6766004289699270242, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2128990011}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
 --- !u!1001 &630549397
 PrefabInstance:
@@ -3885,6 +3886,84 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2970252812051277840, guid: ee88be6b8798f7149a72f257fdc25c4f, type: 3}
   m_PrefabInstance: {fileID: 1197763714}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1275363549
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1275363554}
+  - component: {fileID: 1275363553}
+  - component: {fileID: 1275363551}
+  - component: {fileID: 1275363550}
+  m_Layer: 0
+  m_Name: Cube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1275363550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275363549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30441ec8ebe1a394cb6b1f39539fcd01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  voiceAudio: {fileID: 0}
+  playOnlyOnce: 1
+  stopWhenPlayerLeaves: 0
+--- !u!65 &1275363551
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275363549}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 1, z: 2}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &1275363553
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275363549}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1275363554
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275363549}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 1.265}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1374017186
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6232,27 +6311,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58262ecdc228ead48befb86db2559cfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &2128990010 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6766004289699270242, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
-  m_PrefabInstance: {fileID: 620001201}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2128990011
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2128990010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6990a41d8644b1d4fb54af185d2bdc46, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  exitCreateType: 1
-  exitPrefab: {fileID: 8241207817815033026, guid: db2356db94861bd4e9a48bb9b3a820ba, type: 3}
-  spawnId: DefaultExit
-  targetId: MainExitTarget
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -6267,4 +6325,5 @@ SceneRoots:
   - {fileID: 1485583678}
   - {fileID: 222440931}
   - {fileID: 564257822}
+  - {fileID: 1275363554}
   - {fileID: 255911217}

@@ -387,17 +387,46 @@ namespace StarterAssets
             {
                 if (FootstepAudioClips.Length > 0)
                 {
+
                     var index = Random.Range(0, FootstepAudioClips.Length);
-                    AudioSource.PlayClipAtPoint(FootstepAudioClips[index], transform.TransformPoint(_controller.center), FootstepAudioVolume);
+                    PlayClipAtPointWithReverb(FootstepAudioClips[index], transform.TransformPoint(_controller.center), FootstepAudioVolume * 2, AudioReverbPreset.Cave);
+                    //AudioSource.PlayClipAtPoint(FootstepAudioClips[index], transform.TransformPoint(_controller.center), FootstepAudioVolume);
                 }
             }
         }
+
+        public void PlayClipAtPointWithReverb(AudioClip clip, Vector3 position, float volume, AudioReverbPreset preset)
+        {
+            // 1. 임시 게임 오브젝트 생성
+            GameObject tempGO = new GameObject("TempAudioWithReverb");
+            tempGO.transform.position = position;
+
+            // 2. AudioSource 컴포넌트 추가 및 기본 설정
+            AudioSource audioSource = tempGO.AddComponent<AudioSource>();
+            audioSource.clip = clip;
+            audioSource.volume = volume;
+            audioSource.spatialBlend = 1.0f; // 3D 사운드로 설정
+            audioSource.rolloffMode = AudioRolloffMode.Logarithmic; // 또는 Linear
+            audioSource.minDistance = 1.0f;
+            audioSource.maxDistance = 5.0f;
+            // 3. AudioReverbFilter 추가 및 리버브 프리셋 설정
+            AudioReverbFilter reverbFilter = tempGO.AddComponent<AudioReverbFilter>();
+            reverbFilter.reverbPreset = preset;
+
+            // 4. 오디오 재생
+            audioSource.Play();
+
+            // 5. 오디오 재생이 끝나면 임시 오브젝트 자동 삭제
+            Destroy(tempGO, clip.length);
+        }
+
 
         private void OnLand(AnimationEvent animationEvent)
         {
             if (animationEvent.animatorClipInfo.weight > 0.5f)
             {
-                AudioSource.PlayClipAtPoint(LandingAudioClip, transform.TransformPoint(_controller.center), FootstepAudioVolume);
+                PlayClipAtPointWithReverb(LandingAudioClip, transform.TransformPoint(_controller.center), FootstepAudioVolume, AudioReverbPreset.Cave);
+                //AudioSource.PlayClipAtPoint(LandingAudioClip, transform.TransformPoint(_controller.center), FootstepAudioVolume);
             }
         }
     }

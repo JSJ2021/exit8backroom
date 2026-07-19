@@ -1705,7 +1705,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!82 &64536385
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2854,7 +2854,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &101545665
 Transform:
   m_ObjectHideFlags: 0
@@ -6657,7 +6657,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_Red (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 4592330430767722607, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_4
+      objectReference: {fileID: 0}
     - target: {fileID: 4860930944920547907, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6644212332754514189, guid: ce772f5afaf76534db610501c2401521, type: 3}
       propertyPath: TargetId
       value: Door_4
       objectReference: {fileID: 0}
@@ -7357,7 +7365,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_Red (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 4592330430767722607, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_5
+      objectReference: {fileID: 0}
     - target: {fileID: 4860930944920547907, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6644212332754514189, guid: ce772f5afaf76534db610501c2401521, type: 3}
       propertyPath: TargetId
       value: Door_5
       objectReference: {fileID: 0}
@@ -12026,7 +12042,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -19541,6 +19557,50 @@ PrefabInstance:
       propertyPath: RightClamp
       value: 60
       objectReference: {fileID: 0}
+    - target: {fileID: 893132928841211254, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      propertyPath: FootstepAudioVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 893132928841211254, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      propertyPath: FootstepAudioClips.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 893132928841211254, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      propertyPath: FootstepAudioClips.Array.data[0]
+      value: 
+      objectReference: {fileID: 8300000, guid: b993df4a93c1d304ab19d8b2eb88c9a5, type: 3}
+    - target: {fileID: 893132928841211254, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      propertyPath: FootstepAudioClips.Array.data[1]
+      value: 
+      objectReference: {fileID: 8300000, guid: 5c9bdbce37b06a24fa6ea793bcfd1907, type: 3}
+    - target: {fileID: 893132928841211254, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      propertyPath: FootstepAudioClips.Array.data[2]
+      value: 
+      objectReference: {fileID: 8300000, guid: 0909de896e9029541b92ae05fe15e4b6, type: 3}
+    - target: {fileID: 893132928841211254, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      propertyPath: FootstepAudioClips.Array.data[3]
+      value: 
+      objectReference: {fileID: 8300000, guid: 6ad0cf00f050bee41a2dee098475dc78, type: 3}
+    - target: {fileID: 893132928841211254, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      propertyPath: FootstepAudioClips.Array.data[4]
+      value: 
+      objectReference: {fileID: 8300000, guid: 7ca5a9710db4327439c9f8cb8204615e, type: 3}
+    - target: {fileID: 893132928841211254, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      propertyPath: FootstepAudioClips.Array.data[5]
+      value: 
+      objectReference: {fileID: 8300000, guid: 14ae706fef2303e4cb71112dbd5d250b, type: 3}
+    - target: {fileID: 893132928841211254, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      propertyPath: FootstepAudioClips.Array.data[6]
+      value: 
+      objectReference: {fileID: 8300000, guid: b995bc1775ea83b4b8f861763e9a1424, type: 3}
+    - target: {fileID: 893132928841211254, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      propertyPath: FootstepAudioClips.Array.data[7]
+      value: 
+      objectReference: {fileID: 8300000, guid: d15f7338d693f0343843a6b9096d27f6, type: 3}
+    - target: {fileID: 893132928841211254, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
+      propertyPath: FootstepAudioClips.Array.data[8]
+      value: 
+      objectReference: {fileID: 8300000, guid: a3194b8bbc96ef84fab1f98f4b7dae3e, type: 3}
     - target: {fileID: 1447201105959989256, guid: 7346f2d6b45b21745b4058491fdce2b5, type: 3}
       propertyPath: m_Name
       value: PlayerArmature
@@ -24567,7 +24627,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_Red (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4592330430767722607, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_1
+      objectReference: {fileID: 0}
     - target: {fileID: 4860930944920547907, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6644212332754514189, guid: ce772f5afaf76534db610501c2401521, type: 3}
       propertyPath: TargetId
       value: Door_1
       objectReference: {fileID: 0}
@@ -27898,7 +27966,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1288937377}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &1288937380
 Camera:
   m_ObjectHideFlags: 0
@@ -39377,7 +39445,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2970252812051277840, guid: ce772f5afaf76534db610501c2401521, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.2668777
+      value: 2.266882
       objectReference: {fileID: 0}
     - target: {fileID: 2970252812051277840, guid: ce772f5afaf76534db610501c2401521, type: 3}
       propertyPath: m_LocalPosition.y
@@ -39385,7 +39453,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2970252812051277840, guid: ce772f5afaf76534db610501c2401521, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.5
+      value: -1.4999962
       objectReference: {fileID: 0}
     - target: {fileID: 2970252812051277840, guid: ce772f5afaf76534db610501c2401521, type: 3}
       propertyPath: m_LocalRotation.w
@@ -39419,7 +39487,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_Red (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4592330430767722607, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_2
+      objectReference: {fileID: 0}
     - target: {fileID: 4860930944920547907, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6644212332754514189, guid: ce772f5afaf76534db610501c2401521, type: 3}
       propertyPath: TargetId
       value: Door_2
       objectReference: {fileID: 0}
@@ -40783,7 +40859,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_Red
       objectReference: {fileID: 0}
+    - target: {fileID: 4592330430767722607, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_0
+      objectReference: {fileID: 0}
     - target: {fileID: 4860930944920547907, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6644212332754514189, guid: ce772f5afaf76534db610501c2401521, type: 3}
       propertyPath: TargetId
       value: Door_0
       objectReference: {fileID: 0}
@@ -44122,7 +44206,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_Red (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4592330430767722607, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_3
+      objectReference: {fileID: 0}
     - target: {fileID: 4860930944920547907, guid: ce772f5afaf76534db610501c2401521, type: 3}
+      propertyPath: TargetId
+      value: Door_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6644212332754514189, guid: ce772f5afaf76534db610501c2401521, type: 3}
       propertyPath: TargetId
       value: Door_3
       objectReference: {fileID: 0}

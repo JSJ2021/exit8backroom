@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5109181712387682367}
   - component: {fileID: 2330361173964136148}
   - component: {fileID: 7586651176531181010}
+  - component: {fileID: 3180402052425241286}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -53,6 +54,7 @@ MonoBehaviour:
   roundUI: {fileID: 0}
   commandObjectController: {fileID: 0}
   noteSpawner: {fileID: 0}
+  exitController: {fileID: 0}
 --- !u!114 &4100526519399884244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118,3 +120,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a39333b949dd6e64ebab5c2d42a5edf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3180402052425241286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6766004289699270242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6990a41d8644b1d4fb54af185d2bdc46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  exitCreateType: 1
+  exitPrefab: {fileID: 8241207817815033026, guid: db2356db94861bd4e9a48bb9b3a820ba, type: 3}
+  spawnId: DefaultExit
+  targetId: MainExitTarget
