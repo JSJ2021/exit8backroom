@@ -18,7 +18,7 @@ public class ProximityDoorPrefabChanger : MonoBehaviour
 
     private void Reset()
     {
-        Collider col = GetComponent<Collider>();
+        MeshCollider col = GetComponent<MeshCollider>();
         if (col != null)
         {
             col.isTrigger = true;

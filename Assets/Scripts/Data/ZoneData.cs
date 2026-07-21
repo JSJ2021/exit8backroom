@@ -2,18 +2,36 @@
 using UnityEngine;
 
 [CreateAssetMenu(
-    fileName = "Zone",
-    menuName = "Game/Zone")]
+    fileName = "ZoneData",
+    menuName = "Game/Zone Data")]
 public class ZoneData : ScriptableObject
 {
-    public string ZoneName;
+    [Header("Round Range")]
+    [Min(1)]
+    public int StartStep = 1;
 
-    public int StartStep;
+    [Min(1)]
+    public int EndStep = 1;
 
-    public int EndStep;
-
-    public List<EnvironmentData> Environments;
+    [Header("Round Content")]
+    public List<EnvironmentData> Environments = new();
 
     [Range(0f, 1f)]
-    public float AnomalyChance = 0.3f;
+    public float AnomalyChance = 0.5f;
+
+    public bool ContainsRound(int roundNumber)
+    {
+        return roundNumber >= StartStep &&
+               roundNumber <= EndStep;
+    }
+
+    private void OnValidate()
+    {
+        StartStep = Mathf.Max(1, StartStep);
+
+        if (EndStep < StartStep)
+        {
+            EndStep = StartStep;
+        }
+    }
 }

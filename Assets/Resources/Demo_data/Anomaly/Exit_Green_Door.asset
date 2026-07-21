@@ -17,9 +17,10 @@ MonoBehaviour:
   Description: 
   Category: 0
   Type: 3
-  TargetId: Red
+  TargetId: Exit
   CorrectAction: 7
   UseRandomTarget: 0
   RandomTargetIds:
   - 
   Prefab: {fileID: 6943970408086750550, guid: 6022450e0f740fc4893d90ea8fcab866, type: 3}
+  Timing: 0

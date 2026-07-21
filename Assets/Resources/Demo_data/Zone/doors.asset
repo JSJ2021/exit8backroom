@@ -12,10 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b3d1354d35334f4e8b74b9043963504, type: 3}
   m_Name: doors
   m_EditorClassIdentifier: 
-  ZoneName: doors
-  StartStep: 0
-  EndStep: 0
+  StartStep: 1
+  EndStep: 1
   Environments:
-  - {fileID: 11400000, guid: 017065d79bcbb25419f8ccbc8776d274, type: 2}
   - {fileID: 11400000, guid: 017065d79bcbb25419f8ccbc8776d274, type: 2}
   AnomalyChance: 0.3

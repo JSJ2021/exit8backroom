@@ -3,5 +3,7 @@
     Playing,
     ReadingNote,
     StoryEvent,
-    Pause
+    Pause,
+    GameOver,
+    Ending
 }

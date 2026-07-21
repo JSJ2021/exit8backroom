@@ -23,12 +23,114 @@ public class RoundManager : MonoBehaviour
     private RoundData currentRound;
     public GameState State { get; private set; }
     [SerializeField]
-    private NoteSpawner noteSpawner;
-    [SerializeField]
     private ExitController exitController;
     private float elapsedTime;
     private bool isTimerRunning;
     private bool isRoundEnded;
+    [Header("Zone Settings")]
+    [SerializeField]
+    private List<ZoneRoundBinding> zoneBindings = new();
+
+    private ZoneRoundBinding currentZoneBinding;
+    private NoteSpawner activeNoteSpawner;
+    [SerializeField]
+    private EndingController endingController;
+    private int CurrentRoundNumber
+    {
+        get
+        {
+            return State.CurrentStep + 1;
+        }
+    }
+    private ZoneRoundBinding GetBindingForRound(
+    int roundNumber)
+    {
+        ZoneRoundBinding foundBinding = null;
+
+        foreach (ZoneRoundBinding binding in zoneBindings)
+        {
+            if (binding == null ||
+                binding.Zone == null)
+            {
+                continue;
+            }
+
+            if (!binding.Zone.ContainsRound(
+                roundNumber))
+            {
+                continue;
+            }
+
+            // 동일한 라운드에 Zone이 두 개 이상 겹치는 경우
+            if (foundBinding != null)
+            {
+                Debug.LogError(
+                    $"[ZONE] Round {roundNumber}의 범위가 겹칩니다. " +
+                    $"{foundBinding.Zone.name}, {binding.Zone.name}");
+
+                return null;
+            }
+
+            foundBinding = binding;
+        }
+
+        if (foundBinding == null)
+        {
+            Debug.LogError(
+                $"[ZONE] Round {roundNumber}에 해당하는 Zone이 없습니다.");
+
+            return null;
+        }
+
+        if (foundBinding.NoteSpawner == null)
+        {
+            Debug.LogError(
+                $"[ZONE] {foundBinding.Zone.name}에 " +
+                "NoteSpawner가 연결되지 않았습니다.");
+
+            return null;
+        }
+
+        return foundBinding;
+    }
+
+    [ContextMenu("Test Current Zone")]
+    private void TestCurrentZone()
+    {
+        int roundNumber =
+            CurrentRoundNumber;
+
+        ZoneRoundBinding binding =
+            GetBindingForRound(roundNumber);
+
+        if (binding == null)
+            return;
+
+        Debug.Log(
+            $"[ZONE TEST] Round {roundNumber}" +
+            $"\nZone: {binding.Zone.name}" +
+            $"\nNoteSpawner: {binding.NoteSpawner.name}");
+    }
+    private int GetFinalRoundNumber()
+    {
+        int finalRoundNumber = 0;
+
+        foreach (ZoneRoundBinding binding in zoneBindings)
+        {
+            if (binding == null ||
+                binding.Zone == null)
+            {
+                continue;
+            }
+
+            finalRoundNumber =
+                Mathf.Max(
+                    finalRoundNumber,
+                    binding.Zone.EndStep);
+        }
+
+        return finalRoundNumber;
+    }
     public void MarkCommandRead()
     {
         if (currentRound == null)
@@ -36,7 +138,7 @@ public class RoundManager : MonoBehaviour
         if (currentRound.IsCommandRevealed == false)
         {
             commandObjectController.Apply(
-                currentRound.Command);
+                currentRound.Command,CurrentRound);
             anomalyController.RefreshRegistries();
             anomalyController.Spawn(
                 currentRound.Anomaly);
@@ -146,7 +248,7 @@ public class RoundManager : MonoBehaviour
 
         currentRound.HasNote = true;
 
-        noteSpawner.Spawn();
+        activeNoteSpawner?.Remove();
     }
 
     public void RemoveNote()
@@ -207,31 +309,32 @@ public class RoundManager : MonoBehaviour
     private void OnRoundSuccess()
     {
         State.SuccessCount++;
-        State.CurrentStep++;
 
         isTimerRunning = false;
         isRoundEnded = true;
 
-        // 핵심:
-        // 출구 생성 전에 명령/이상현상 오브젝트 정리
-        ClearRoundObjectsBeforeExit();  
+        // 출구 생성 전에 기존 명령/이상현상 정리
+        anomalyController.ClearCurrent();
+        commandObjectController.ClearCurrent();
 
-        // 현재 CommandData 기준으로 출구 생성 또는 교체
+        activeNoteSpawner?.Remove();
+
         exitController.ApplyExit(
             currentRound.Command);
 
-        // 방금 생성된 출구를 이상현상 대상으로 등록
+        // 새로 생성된 출구를 이상현상 대상으로 다시 등록
         anomalyController.RefreshRegistries();
 
-        // 출구 생성 시점 이상현상이 있다면 적용
         if (currentRound.HasAnomaly &&
-            currentRound.Anomaly.Timing == AnomalyTiming.OnExitSpawn)
+            currentRound.Anomaly.Timing ==
+            AnomalyTiming.OnExitSpawn)
         {
             anomalyController.Spawn(
                 currentRound.Anomaly);
         }
 
-        Debug.Log("[ROUND] 성공. 라운드 오브젝트 정리 후 출구 생성 완료");
+        Debug.Log(
+            $"[ROUND] Round {CurrentRoundNumber} 성공. 출구 생성");
     }
 
     public void SubmitDecision(
@@ -269,6 +372,8 @@ public class RoundManager : MonoBehaviour
 
     public void Submit(PlayerAction action)
     {
+        Debug.Log(
+        $"[TRACE] Submit 호출 / Action={action} / Step={State.CurrentStep}");
         if (!currentRound.IsCommandRevealed)
         {
             Debug.LogWarning(
@@ -328,55 +433,195 @@ public class RoundManager : MonoBehaviour
 
         storyManager =
             FindFirstObjectByType<StoryManager>();
-        noteSpawner =
-            FindFirstObjectByType<NoteSpawner>();
         roundUI = FindFirstObjectByType<RoundUI>();
         exitController =
             FindFirstObjectByType<ExitController>();
         State = new GameState();
     }
-    
-    public void StartRound()
+
+    private void StartRound()
     {
+        Debug.Log(
+            $"[ROUND] Round {CurrentRoundNumber} 시작");
+
+        // 이전 라운드 오브젝트 정리
         anomalyController.ClearCurrent();
-
         commandObjectController.ClearCurrent();
-
         exitController.ClearExit();
 
-        anomalyController.RefreshRegistries();
+        // 이전 Zone에서 생성된 노트 제거
+        if (activeNoteSpawner != null)
+        {
+            activeNoteSpawner.Remove();
+            activeNoteSpawner = null;
+        }
 
+        // 현재 라운드에 해당하는 Zone 검색
+        currentZoneBinding =
+            GetBindingForRound(
+                CurrentRoundNumber);
+
+        if (currentZoneBinding == null)
+        {
+            Debug.LogError(
+                $"[ROUND] Round {CurrentRoundNumber}의 " +
+                "Zone을 찾지 못해 라운드를 시작할 수 없습니다.");
+
+            return;
+        }
+
+        // 선택된 ZoneData로 기존 방식의 라운드 생성
         currentRound =
-            generator.Generate(zone);
+            generator.Generate(
+                currentZoneBinding.Zone);
+
+        if (currentRound == null)
+        {
+            Debug.LogError(
+                $"[ROUND] {currentZoneBinding.Zone.name}에서 " +
+                "라운드 생성에 실패했습니다.");
+
+            return;
+        }
+
+        // 라운드 초기 상태
         currentRound.HasNote = true;
         currentRound.IsCommandRevealed = false;
+
         elapsedTime = 0f;
         isTimerRunning = false;
         isRoundEnded = false;
-        noteSpawner.Spawn();
-        roundUI.UpdateRound(State.CurrentStep + 1);
+
+        // 해당 Zone의 NoteSpawner 선택
+        activeNoteSpawner =
+            currentZoneBinding.NoteSpawner;
+
+        if (activeNoteSpawner == null)
+        {
+            Debug.LogError(
+                $"[ROUND] {currentZoneBinding.Zone.name}에 " +
+                "NoteSpawner가 없습니다.");
+
+            return;
+        }
+
+        activeNoteSpawner.Spawn();
+
+        roundUI.UpdateRound(
+            CurrentRoundNumber);
+
+        Debug.Log(
+            $"[ROUND] Zone : {currentZoneBinding.Zone.name}" +
+            $"\nNoteSpawner : {activeNoteSpawner.name}" +
+            $"\nCommand : {currentRound.Command?.DisplayName}" +
+            $"\nAnomaly : {currentRound.Anomaly?.DisplayName ?? "없음"}");
+
         PrintRoundInfo();
+    }
+
+    public void SkipRound()
+    {
+        
+        State.SuccessCount++;
+        State.CurrentStep++;
+
+        isTimerRunning = false;
+        isRoundEnded = true;
+
+        // 핵심:
+        // 출구 생성 전에 명령/이상현상 오브젝트 정리
+        ClearRoundObjectsBeforeExit();
+
+        Debug.Log("[ROUND] 출구 진입. 다음 라운드 시작");
+
+        StartRound();
     }
 
     public void GoToNextRound()
     {
         if (!isRoundEnded)
         {
-            Debug.LogWarning("[ROUND] 아직 출구를 사용할 수 없습니다.");
+            Debug.LogWarning(
+                "[ROUND] 라운드가 끝나기 전에는 출구를 사용할 수 없습니다.");
+
             return;
         }
 
-        Debug.Log("[ROUND] 출구 진입. 다음 라운드 시작");
+        int finalRoundNumber =
+            GetFinalRoundNumber();
+
+        if (finalRoundNumber <= 0)
+        {
+            Debug.LogError(
+                "[ROUND] 마지막 라운드를 계산할 수 없습니다.");
+
+            return;
+        }
+
+        Debug.Log(
+            $"[ROUND] 출구 사용. " +
+            $"현재 라운드: {CurrentRoundNumber}, " +
+            $"마지막 라운드: {finalRoundNumber}");
+
+        // 현재 라운드가 마지막이면 엔딩
+        if (CurrentRoundNumber >= finalRoundNumber)
+        {
+            StartEnding();
+            return;
+        }
+
+        // 마지막 라운드가 아니라면 다음 라운드
+        State.CurrentStep++;
 
         StartRound();
     }
-    private void RestartFromFirstRound()
+
+    private void StartEnding()
     {
-        Debug.Log("[ROUND] 틀렸습니다. Round 1부터 다시 시작합니다.");
+        Debug.Log("[ROUND] 마지막 출구 진입. 엔딩 시작");
+
+        isTimerRunning = false;
+        isRoundEnded = true;
 
         anomalyController.ClearCurrent();
+        commandObjectController.ClearCurrent();
+        exitController.ClearExit();
+
+        if (activeNoteSpawner != null)
+        {
+            activeNoteSpawner.Remove();
+            activeNoteSpawner = null;
+        }
+
+        State.FlowState =
+            GameFlowState.Ending;
+
+        if (endingController == null)
+        {
+            Debug.LogError(
+                "[ROUND] EndingController가 연결되지 않았습니다.");
+
+            return;
+        }
+
+        endingController.PlayEnding();
+    }
+
+    private void RestartFromFirstRound()
+    {
+        isTimerRunning = false;
+        isRoundEnded = true;
+
+        anomalyController.ClearCurrent();
+        commandObjectController.ClearCurrent();
+        exitController.ClearExit();
+
+        activeNoteSpawner?.Remove();
+        activeNoteSpawner = null;
 
         State.CurrentStep = 0;
+        State.SuccessCount = 0;
+        State.FlowState = GameFlowState.Playing;
 
         StartRound();
     }

@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: doors
   DisplayName: "\uBB38\uB4E4"
   Description: 
-  AvailableCommands:
+  availableCommands:
   - {fileID: 11400000, guid: c9b4f82a81f30954cbaf361fd7c1ca54, type: 2}
-  - {fileID: 11400000, guid: b80a355e2185680429dfc4065af30ac6, type: 2}
-  AvailableAnomalies:
+  availableAnomalies:
   - {fileID: 11400000, guid: 516375229bc10a94bb8661446ba7c6fc, type: 2}
+  - {fileID: 11400000, guid: 7d0bf0f10a559474fbbd516fcff331bf, type: 2}
+  noteSpawnId: Note

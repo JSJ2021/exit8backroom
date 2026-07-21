@@ -3,46 +3,55 @@ using UnityEngine;
 
 public class CommandObjectController : MonoBehaviour
 {
+    private readonly Dictionary<string, CommandTarget> targets = new();
 
-    private readonly Dictionary<string, CommandTarget>
-        targets = new();
-
-    private readonly List<GameObject>
-        spawnedObjects = new();
-
-    private readonly List<GameObject>
-        disabledObjects = new();
-
-    private readonly List<GameObject>
-        enabledObjects = new();
+    private readonly List<GameObject> spawnedObjects = new();
+    private readonly List<GameObject> disabledObjects = new();
+    private readonly List<GameObject> enabledObjects = new();
+    private readonly List<BeepCommandController> activeBeepControllers = new();
 
     private void Awake()
     {
-        var points =
-            FindObjectsByType<CommandTarget>(
-                FindObjectsSortMode.None);
+        RefreshRegistries();
+    }
 
-        foreach (var point in points)
+    public void RefreshRegistries()
+    {
+        targets.Clear();
+
+
+        var targetObjects = FindObjectsByType<CommandTarget>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None);
+
+        foreach (var target in targetObjects)
         {
-            if (targets.ContainsKey(point.TargetId))
+            if (string.IsNullOrWhiteSpace(target.TargetId))
             {
-                Debug.LogError(
-                    $"[COMMAND OBJECT] Duplicate SpawnId : {point.TargetId}");
-
                 continue;
             }
 
-            targets.Add(
-                point.TargetId,
-                point);
+            if (!targets.TryAdd(target.TargetId, target))
+            {
+                Debug.LogError(
+                    $"[COMMAND OBJECT] Duplicate TargetId: {target.TargetId}",
+                    target);
+            }
         }
     }
 
-    public void Apply(
-        CommandData command)
+    /// <summary>
+    /// Applies the command's scene effect and initializes runtime command
+    /// components with the current round.
+    /// </summary>
+    public void Apply(CommandData command, RoundData round)
     {
         if (command == null)
+        {
             return;
+        }
+
+        GameObject runtimeRoot = null;
 
         switch (command.ObjectType)
         {
@@ -50,7 +59,7 @@ public class CommandObjectController : MonoBehaviour
                 break;
 
             case CommandObjectType.SpawnPrefab:
-                SpawnPrefab(command);
+                runtimeRoot = SpawnPrefab(command);
                 break;
 
             case CommandObjectType.DisableObject:
@@ -58,17 +67,34 @@ public class CommandObjectController : MonoBehaviour
                 break;
 
             case CommandObjectType.EnableObject:
-                EnableObject(command);
+                runtimeRoot = EnableObject(command);
                 break;
 
             case CommandObjectType.ReplaceObject:
-                ReplaceObject(command);
+                runtimeRoot = ReplaceObject(command);
+                break;
+
+            default:
+                Debug.LogError(
+                    $"[COMMAND OBJECT] Unsupported type: {command.ObjectType}");
                 break;
         }
+
+        InitializeRuntimeComponents(runtimeRoot, round);
     }
 
     public void ClearCurrent()
     {
+        foreach (var controller in activeBeepControllers)
+        {
+            if (controller != null)
+            {
+                controller.StopMonitoring();
+            }
+        }
+
+        activeBeepControllers.Clear();
+
         foreach (var obj in spawnedObjects)
         {
             if (obj != null)
@@ -100,122 +126,122 @@ public class CommandObjectController : MonoBehaviour
         enabledObjects.Clear();
     }
 
-    private void SpawnPrefab(
-        CommandData command)
+    private GameObject SpawnPrefab(CommandData command)
     {
         if (command.Prefab == null)
         {
             Debug.LogError(
-                $"[COMMAND OBJECT] Prefab Missing : {command.DisplayName}");
-
-            return;
+                $"[COMMAND OBJECT] Prefab Missing: {command.DisplayName}");
+            return null;
         }
 
-        if (!targets.TryGetValue(
-            command.TargetId,
-            out var point))
+        if (!targets.TryGetValue(command.TargetId, out var point))
         {
             Debug.LogError(
-                $"[COMMAND OBJECT] SpawnPoint Missing : {command.TargetId}");
-
-            return;
+                $"[COMMAND OBJECT] SpawnPoint Missing: {command.TargetId}");
+            return null;
         }
 
-        GameObject instance =
-            Instantiate(
-                command.Prefab,
-                point.transform.position,
-                point.transform.rotation);
+        GameObject instance = Instantiate(
+            command.Prefab,
+            point.transform.position,
+            point.transform.rotation);
 
         spawnedObjects.Add(instance);
-
-        Debug.Log(
-            $"[COMMAND OBJECT] Spawned : {command.Prefab.name}");
+        return instance;
     }
 
-    private void DisableObject(
-        CommandData command)
+    private void DisableObject(CommandData command)
     {
-        if (!targets.TryGetValue(
-            command.TargetId,
-            out var target))
+        if (!targets.TryGetValue(command.TargetId, out var target))
         {
             Debug.LogError(
-                $"[COMMAND OBJECT] Target Missing : {command.TargetId}");
-
+                $"[COMMAND OBJECT] Target Missing: {command.TargetId}");
             return;
         }
 
-        target.gameObject.SetActive(false);
+        GameObject targetObject = target.gameObject;
 
-        disabledObjects.Add(
-            target.gameObject);
-
-        Debug.Log(
-            $"[COMMAND OBJECT] Disabled : {command.TargetId}");
-    }
-
-    private void EnableObject(
-        CommandData command)
-    {
-        if (!targets.TryGetValue(
-            command.TargetId,
-            out var target))
+        if (!targetObject.activeSelf)
         {
-            Debug.LogError(
-                $"[COMMAND OBJECT] Target Missing : {command.TargetId}");
-
             return;
         }
 
-        target.gameObject.SetActive(true);
-
-        enabledObjects.Add(
-            target.gameObject);
-
-        Debug.Log(
-            $"[COMMAND OBJECT] Enabled : {command.TargetId}");
+        targetObject.SetActive(false);
+        disabledObjects.Add(targetObject);
     }
 
-    private void ReplaceObject(
-        CommandData command)
+    private GameObject EnableObject(CommandData command)
     {
-        if (!targets.TryGetValue(
-            command.TargetId,
-            out var target))
+        if (!targets.TryGetValue(command.TargetId, out var target))
         {
             Debug.LogError(
-                $"[COMMAND OBJECT] Target Missing : {command.TargetId}");
+                $"[COMMAND OBJECT] Target Missing: {command.TargetId}");
+            return null;
+        }
 
-            return;
+        GameObject targetObject = target.gameObject;
+
+        if (!targetObject.activeSelf)
+        {
+            targetObject.SetActive(true);
+            enabledObjects.Add(targetObject);
+        }
+
+        return targetObject;
+    }
+
+    private GameObject ReplaceObject(CommandData command)
+    {
+        if (!targets.TryGetValue(command.TargetId, out var target))
+        {
+            Debug.LogError(
+                $"[COMMAND OBJECT] Target Missing: {command.TargetId}");
+            return null;
         }
 
         if (command.Prefab == null)
         {
             Debug.LogError(
-                $"[COMMAND OBJECT] Replace Prefab Missing : {command.DisplayName}");
-
-            return;
+                $"[COMMAND OBJECT] Replace Prefab Missing: {command.DisplayName}");
+            return null;
         }
 
-        Transform targetTransform =
-            target.transform;
+        Transform targetTransform = target.transform;
 
-        GameObject replacement =
-            Instantiate(
-                command.Prefab,
-                targetTransform.position,
-                targetTransform.rotation,
-                targetTransform.parent);
+        GameObject replacement = Instantiate(
+            command.Prefab,
+            targetTransform.position,
+            targetTransform.rotation,
+            targetTransform.parent);
 
         spawnedObjects.Add(replacement);
 
-        target.gameObject.SetActive(false);
+        if (target.gameObject.activeSelf)
+        {
+            target.gameObject.SetActive(false);
+            disabledObjects.Add(target.gameObject);
+        }
 
-        disabledObjects.Add(
-            target.gameObject);
+        return replacement;
+    }
 
-        Debug.Log(
-            $"[COMMAND OBJECT] Replaced : {command.TargetId} -> {command.Prefab.name}");
+    private void InitializeRuntimeComponents(
+        GameObject runtimeRoot,
+        RoundData round)
+    {
+        if (runtimeRoot == null)
+        {
+            return;
+        }
+
+        var controllers = runtimeRoot.GetComponentsInChildren<BeepCommandController>(
+            true);
+
+        foreach (var controller in controllers)
+        {
+            controller.Initialize(round);
+            activeBeepControllers.Add(controller);
+        }
     }
 }

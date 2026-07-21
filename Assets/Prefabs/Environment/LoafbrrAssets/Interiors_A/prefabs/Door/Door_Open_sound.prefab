@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8978977411661284513}
   - component: {fileID: 1847339456688923389}
   - component: {fileID: 1654299799035368163}
+  - component: {fileID: 5910101056751874918}
   m_Layer: 0
   m_Name: Door_E_Frame
   m_TagString: Untagged
@@ -119,7 +120,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 24300002, guid: 3d97b33c147e2454185271ef4ff6604e, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 0bc66974c41ff8c4fa15f46d21ad3548, type: 3}
+  m_audioClip: {fileID: 8300000, guid: f6dbb0ca03157fc468a0e05ae6c7f510, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.445
   m_Pitch: 1
@@ -205,6 +206,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &5910101056751874918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064874014776910161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e361e52b991223647939c60a3f94467c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerAction: 6
+  roundManager: {fileID: 0}
 --- !u!1 &1385067178603301952
 GameObject:
   m_ObjectHideFlags: 0
@@ -406,7 +421,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5377320296312106319}
   m_Layer: 0
-  m_Name: Door_Open 1
+  m_Name: Door_Open_sound
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -547,7 +562,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30441ec8ebe1a394cb6b1f39539fcd01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  voiceAudio: {fileID: 0}
+  voiceAudio: {fileID: 1654299799035368163}
   playOnlyOnce: 1
   stopWhenPlayerLeaves: 0
 --- !u!1 &7173688416433983559

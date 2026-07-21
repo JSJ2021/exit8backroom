@@ -1,15 +1,29 @@
-﻿using System.Collections;
-
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-[CreateAssetMenu(
-    fileName = "Environment",
-    menuName = "Game/Environment")]
+[CreateAssetMenu(menuName = "Game/Environment")]
 public class EnvironmentData : BaseData
 {
-    [Header("Pools")]
-    public List<CommandData> AvailableCommands;
+    [Header("Round Content")]
+    [FormerlySerializedAs("AvailableCommands")]
+    [SerializeField]
+    private List<CommandData> availableCommands = new();
 
-    public List<AnomalyData> AvailableAnomalies;
+    [FormerlySerializedAs("AvailableAnomalies")]
+    [SerializeField]
+    private List<AnomalyData> availableAnomalies = new();
+
+    [Header("Note")]
+    [SerializeField]
+    private string noteSpawnId;
+
+    public IReadOnlyList<CommandData> AvailableCommands =>
+        availableCommands;
+
+    public IReadOnlyList<AnomalyData> AvailableAnomalies =>
+        availableAnomalies;
+
+    public string NoteSpawnId =>
+        noteSpawnId;
 }
