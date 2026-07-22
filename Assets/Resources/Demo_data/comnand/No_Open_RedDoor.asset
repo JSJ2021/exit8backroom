@@ -17,12 +17,13 @@ MonoBehaviour:
   Description: "\uBE68\uAC04\uBB38\uC744 \uC5F4\uC9C0\uB9D0\uACE0 \uD0C8\uCD9C\uD574\uC57C\uD569\uB2C8\uB2E4."
   RuleType: 1
   CorrectAction: 0
-  ForbiddenAction: 6
+  ForbiddenAction: 5
   TimeLimit: 10
   TimeoutResult: 1
   ObjectType: 4
   TargetId: Door_3
-  Prefab: {fileID: 770841304550234986, guid: c343c79165376b54094130b905d80365, type: 3}
+  Prefab: {fileID: 8241207817815033026, guid: db2356db94861bd4e9a48bb9b3a820ba, type: 3}
+  ExitMode: 0
   UseCustomExit: 1
   ExitCreateType: 1
   ExitSpawnId: Door_3

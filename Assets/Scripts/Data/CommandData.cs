@@ -33,7 +33,11 @@ public class CommandData : BaseData
     public string TargetId;
 
     public GameObject Prefab;
-    [Header("Exit Setting")]
+
+    [Header("Exit Settings")]
+    public CommandExitMode ExitMode =
+    CommandExitMode.AfterCommandClear;
+
     public bool UseCustomExit;
 
     public ExitCreateType ExitCreateType;

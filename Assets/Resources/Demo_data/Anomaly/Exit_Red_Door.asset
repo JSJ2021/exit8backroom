@@ -17,8 +17,8 @@ MonoBehaviour:
   Description: 
   Category: 0
   Type: 3
-  TargetId: Exit
-  CorrectAction: 5
+  TargetId: Door_3
+  CorrectAction: 0
   UseRandomTarget: 0
   RandomTargetIds:
   - 

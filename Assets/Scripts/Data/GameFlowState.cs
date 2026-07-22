@@ -5,5 +5,6 @@
     StoryEvent,
     Pause,
     GameOver,
+    FailureEvent,
     Ending
 }

@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2330361173964136148}
   - component: {fileID: 7586651176531181010}
   - component: {fileID: 3180402052425241286}
+  - component: {fileID: 2515843737243690637}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -53,8 +54,10 @@ MonoBehaviour:
   zone: {fileID: 0}
   roundUI: {fileID: 0}
   commandObjectController: {fileID: 0}
-  noteSpawner: {fileID: 0}
   exitController: {fileID: 0}
+  zoneBindings: []
+  endingController: {fileID: 0}
+  failureEventController: {fileID: 0}
 --- !u!114 &4100526519399884244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136,3 +139,19 @@ MonoBehaviour:
   exitPrefab: {fileID: 8241207817815033026, guid: db2356db94861bd4e9a48bb9b3a820ba, type: 3}
   spawnId: DefaultExit
   targetId: MainExitTarget
+--- !u!114 &2515843737243690637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6766004289699270242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 346b3903e82e8584d88d9a338d9ed85b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  failureEventPrefab: {fileID: 0}
+  failureEventSpawnPoint: {fileID: 0}
+  failureEventDuration: 3
+  playerInput: {fileID: 0}

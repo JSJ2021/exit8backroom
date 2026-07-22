@@ -10,11 +10,12 @@ public class RoundUI : MonoBehaviour
 
     public void UpdateTimer(float remainingTime)
     {
-        remainingTime =
-            Mathf.Max(0f, remainingTime);
+        int displayTime =
+            Mathf.CeilToInt(
+                Mathf.Max(0f, remainingTime));
 
         timerText.text =
-            $"Time : {remainingTime}";
+            $"Time : {displayTime}";
     }
     public void UpdateRound(
         int round)

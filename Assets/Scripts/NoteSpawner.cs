@@ -11,7 +11,7 @@ public class NoteSpawner : MonoBehaviour
     private GameObject currentNote;
 
     public bool HasNote => currentNote != null;
-
+    [ContextMenu("Do Something")]
     public void Spawn()
     {
         Remove();
@@ -34,4 +34,5 @@ public class NoteSpawner : MonoBehaviour
             currentNote = null;
         }
     }
+
 }

@@ -20,11 +20,12 @@ MonoBehaviour:
   ForbiddenAction: 6
   TimeLimit: 10
   TimeoutResult: 1
-  ObjectType: 4
+  ObjectType: 0
   TargetId: Door_3
   Prefab: {fileID: 770841304550234986, guid: c343c79165376b54094130b905d80365, type: 3}
+  ExitMode: 1
   UseCustomExit: 1
   ExitCreateType: 1
   ExitSpawnId: Door_3
   ExitTargetId: Door_3
-  ExitPrefabOverride: {fileID: 0}
+  ExitPrefabOverride: {fileID: 770841304550234986, guid: c343c79165376b54094130b905d80365, type: 3}

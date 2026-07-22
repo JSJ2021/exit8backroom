@@ -1631,6 +1631,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3180402052425241286, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: spawnId
+      value: Door_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3180402052425241286, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: targetId
+      value: Door_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3180402052425241286, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
       propertyPath: exitPrefab
       value: 
       objectReference: {fileID: 770841304550234986, guid: c343c79165376b54094130b905d80365, type: 3}
@@ -1652,6 +1660,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
       propertyPath: noteSpawner
+      value: 
+      objectReference: {fileID: 2128451602}
+    - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: endingController
+      value: 
+      objectReference: {fileID: 681976017}
+    - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: zoneBindings.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: zoneBindings.Array.data[0].zone
+      value: 
+      objectReference: {fileID: 11400000, guid: 0de89b1f71149d9419aa9f2ef0118da8, type: 2}
+    - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: zoneBindings.Array.data[1].zone
+      value: 
+      objectReference: {fileID: 11400000, guid: f801a26180e2b644881170f3d4a34e46, type: 2}
+    - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: zoneBindings.Array.data[0].noteSpawner
+      value: 
+      objectReference: {fileID: 2128451602}
+    - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: zoneBindings.Array.data[1].noteSpawner
       value: 
       objectReference: {fileID: 2128451602}
     m_RemovedComponents: []
@@ -1735,6 +1767,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2970252812051277840, guid: ee88be6b8798f7149a72f257fdc25c4f, type: 3}
   m_PrefabInstance: {fileID: 630549397}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &681976016
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 681976018}
+  - component: {fileID: 681976017}
+  m_Layer: 0
+  m_Name: End
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &681976017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681976016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b02586ce90608f45a7df56095d4590f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  endingPrefab: {fileID: 6687273784979059035, guid: c8d8140890508cf498ad02c7dd4e6f80, type: 3}
+  endingSpawnPoint: {fileID: 681976018}
+--- !u!4 &681976018
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681976016}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 2.99}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &715786742
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6252,3 +6330,4 @@ SceneRoots:
   - {fileID: 222440931}
   - {fileID: 564257822}
   - {fileID: 255911217}
+  - {fileID: 681976018}
