@@ -28,4 +28,4 @@ MonoBehaviour:
   ExitCreateType: 1
   ExitSpawnId: Door_1
   ExitTargetId: Door_1
-  ExitPrefabOverride: {fileID: 770841304550234986, guid: d4d8305420297ce4cbdcedb407b5f7cd, type: 3}
+  ExitPrefabOverride: {fileID: 770841304550234986, guid: 2502cbdf8db5b1d40913e762e053daff, type: 3}
