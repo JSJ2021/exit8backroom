@@ -22,6 +22,7 @@ public class WallController : MonoBehaviour
 
     public void SetWallActive(bool isActive)
     {
+        Debug.Log($"[WALL CONTROLLER] 벽 활성화 상태 변경: {isActive}");
         wall.SetActive(isActive);
     }
 

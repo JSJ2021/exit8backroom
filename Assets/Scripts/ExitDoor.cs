@@ -84,6 +84,11 @@ public class ExitDoor :
         {
             Controller.SetWallActive(false);
         }
+        else
+        {
+            Debug.LogWarning(
+                $"[EXIT DOOR] 연결된 WallController가 없습니다: {wallTag}");
+        }
     }
 
     public void ResetExit()

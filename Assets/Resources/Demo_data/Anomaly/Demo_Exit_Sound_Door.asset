@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d75a211ffa6e1b6448602d0c299e708b, type: 3}
+  m_Name: Demo_Exit_Sound_Door
+  m_EditorClassIdentifier: 
+  Id: Exit_Sound_Door
+  DisplayName: "\uC18C\uB9AC \uB098\uB294 \uBB38"
+  Description: 
+  Category: 0
+  Type: 3
+  TargetId: Door_3
+  CorrectAction: 0
+  UseRandomTarget: 0
+  RandomTargetIds:
+  - 
+  Prefab: {fileID: 3257050008152743888, guid: eea22d34b445f594b93ef682f51af70b, type: 3}
+  Timing: 0

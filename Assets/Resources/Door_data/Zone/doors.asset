@@ -16,4 +16,4 @@ MonoBehaviour:
   EndStep: 1
   Environments:
   - {fileID: 11400000, guid: 017065d79bcbb25419f8ccbc8776d274, type: 2}
-  AnomalyChance: 0.3
+  AnomalyChance: 0

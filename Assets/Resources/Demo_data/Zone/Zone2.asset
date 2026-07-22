@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b3d1354d35334f4e8b74b9043963504, type: 3}
-  m_Name: doors 1
+  m_Name: Zone2
   m_EditorClassIdentifier: 
   StartStep: 2
   EndStep: 2
   Environments:
-  - {fileID: 11400000, guid: df1926458bdab7648a0a30bd333874eb, type: 2}
-  AnomalyChance: 1
+  - {fileID: 11400000, guid: ecf736a7918925442b9dd488053496bd, type: 2}
+  AnomalyChance: 0

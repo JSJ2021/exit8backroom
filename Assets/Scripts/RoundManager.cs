@@ -166,6 +166,7 @@ public class RoundManager : MonoBehaviour
             $"\nExitMode={currentRound.Command.ExitMode}" +
             $"\nRevealed={currentRound.IsCommandRevealed}");
 
+        SpawnCommandStartExitIfNeeded();
 
         commandObjectController.Apply(
             currentRound.Command, currentRound);
@@ -195,7 +196,7 @@ public class RoundManager : MonoBehaviour
         Debug.Log(
             "[COMMAND] SpawnCommandStartExitIfNeeded 호출 직전");
 
-        SpawnCommandStartExitIfNeeded();
+        
         }
     }
     private void SpawnCommandStartExitIfNeeded()
@@ -529,8 +530,6 @@ public class RoundManager : MonoBehaviour
 
         if (!isCommandStartExitSpawned)
         {
-            exitController.ApplyExit(
-                currentRound.Command);
 
             anomalyController.RefreshRegistries();
 
@@ -542,6 +541,8 @@ public class RoundManager : MonoBehaviour
                 anomalyController.Spawn(
                     currentRound.Anomaly);
             }
+            exitController.ApplyExit(
+                currentRound.Command);
         }
 
         Debug.Log(

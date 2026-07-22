@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,6 +24,12 @@ public class FailureEventController : MonoBehaviour
     private GameObject currentFailureEvent;
     private Coroutine failureRoutine;
 
+
+    [SerializeField]
+    private Transform failureEventTeleportPoint;
+    [Header("Teleport")]
+    [SerializeField]
+    private Transform player;
     public bool IsPlaying =>
         failureRoutine != null;
 
@@ -61,7 +68,7 @@ public class FailureEventController : MonoBehaviour
     }
 
     private IEnumerator PlayRoutine(
-        Action onCompleted)
+    Action onCompleted)
     {
         SetPlayerInputEnabled(false);
 
@@ -80,23 +87,50 @@ public class FailureEventController : MonoBehaviour
 
         ClearFailureEvent();
 
-        /*
-         * 완료 콜백에서 RoundManager가
-         * 첫 라운드를 다시 준비할 수 있도록
-         * 먼저 코루틴 실행 상태를 해제한다.
-         */
+        TeleportPlayer();
+
         failureRoutine = null;
 
+        // 텔레포트가 끝난 뒤 첫 라운드 재시작
         onCompleted?.Invoke();
 
-        /*
-         * 라운드 재생성이 끝난 다음
-         * 플레이어 입력을 다시 활성화한다.
-         */
+        // 라운드 준비가 끝난 뒤 입력 복구
         SetPlayerInputEnabled(true);
 
         Debug.Log(
             "[FAILURE EVENT] 실패 연출 종료");
+    }
+    private void TeleportPlayer()
+    {
+        if (player == null)
+        {
+            Debug.LogError(
+                "[TP] Player가 연결되지 않았습니다.");
+
+            return;
+        }
+
+        if (failureEventTeleportPoint == null)
+        {
+            Debug.LogError(
+                "[TP] FailureEventTeleportPoint가 연결되지 않았습니다.");
+
+            return;
+        }
+
+        Debug.Log(
+            $"[TP BEFORE] " +
+            $"Position={player.position}, " +
+            $"Rotation={player.rotation.eulerAngles}");
+
+        player.SetPositionAndRotation(
+            failureEventTeleportPoint.position,
+            failureEventTeleportPoint.rotation);
+
+        Debug.Log(
+            $"[TP AFTER] " +
+            $"Position={player.position}, " +
+            $"Rotation={player.rotation.eulerAngles}");
     }
 
     private void SetPlayerInputEnabled(
@@ -119,6 +153,7 @@ public class FailureEventController : MonoBehaviour
             playerInput.DeactivateInput();
         }
     }
+
 
     private void ClearFailureEvent()
     {

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54d3ab8085a65904d8b77a4e9cf00650, type: 3}
+  m_Name: No_Inside_door
+  m_EditorClassIdentifier: 
+  Id: No_Inside_door
+  DisplayName: "\uC5F4\uB9B0 \uBB38\uC73C\uB85C \uB4E4\uC5B4\uAC00\uC9C0 \uB9C8\uC2DC\uC624"
+  Description: "\uC5F4\uB9B0 \uBB38\uC73C\uB85C \uB4E4\uC5B4\uAC00\uC9C0 \uB9C8\uC2DC\uC624"
+  RuleType: 1
+  CorrectAction: 0
+  ForbiddenAction: 6
+  TimeLimit: 10
+  TimeoutResult: 1
+  ObjectType: 0
+  TargetId: Door_1
+  Prefab: {fileID: 770841304550234986, guid: c343c79165376b54094130b905d80365, type: 3}
+  ExitMode: 1
+  UseCustomExit: 1
+  ExitCreateType: 1
+  ExitSpawnId: Door_1
+  ExitTargetId: Door_1
+  ExitPrefabOverride: {fileID: 770841304550234986, guid: d4d8305420297ce4cbdcedb407b5f7cd, type: 3}

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f6975f05c13063e4ea3796ddd55eed35, type: 3}
-  m_Name: Open_door
+  m_Name: DemoOpen_door
   m_EditorClassIdentifier: 
   Id: doors
   DisplayName: "\uC5F4\uB9B0"
