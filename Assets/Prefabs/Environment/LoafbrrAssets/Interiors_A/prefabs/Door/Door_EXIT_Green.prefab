@@ -237,6 +237,7 @@ GameObject:
   - component: {fileID: 4941862134685496836}
   - component: {fileID: 117704865527652554}
   - component: {fileID: 8524927658482084242}
+  - component: {fileID: 4399535045704608085}
   m_Layer: 0
   m_Name: Door_B_Frame
   m_TagString: Untagged
@@ -332,6 +333,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1167499203758179038, guid: efd7a9b8104d825438596dfd274cb6de, type: 3}
+--- !u!114 &4399535045704608085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6189970111916847514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e361e52b991223647939c60a3f94467c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerAction: 7
+  roundManager: {fileID: 0}
 --- !u!1 &6943970408086750550
 GameObject:
   m_ObjectHideFlags: 0
@@ -341,7 +356,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2229751411606244768}
-  - component: {fileID: 8794341424320776084}
   m_Layer: 0
   m_Name: Door_EXIT_Green
   m_TagString: Untagged
@@ -366,20 +380,6 @@ Transform:
   - {fileID: 2968968361250499088}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8794341424320776084
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6943970408086750550}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e361e52b991223647939c60a3f94467c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerAction: 7
-  roundManager: {fileID: 0}
 --- !u!1 &7647048508424315648
 GameObject:
   m_ObjectHideFlags: 0

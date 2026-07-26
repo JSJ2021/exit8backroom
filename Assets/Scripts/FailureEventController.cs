@@ -3,6 +3,7 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class FailureEventController : MonoBehaviour
 {
@@ -87,7 +88,6 @@ public class FailureEventController : MonoBehaviour
 
         ClearFailureEvent();
 
-        TeleportPlayer();
 
         failureRoutine = null;
 
@@ -99,7 +99,9 @@ public class FailureEventController : MonoBehaviour
 
         Debug.Log(
             "[FAILURE EVENT] 실패 연출 종료");
+        SceneManager.LoadScene("exit_back_test");
     }
+    [ContextMenu("시작지점TP")]
     private void TeleportPlayer()
     {
         if (player == null)

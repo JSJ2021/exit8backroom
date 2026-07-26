@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d75a211ffa6e1b6448602d0c299e708b, type: 3}
+  m_Name: Demo4_Exit_Red_Door
+  m_EditorClassIdentifier: 
+  Id: Exit_Red_Door
+  DisplayName: "\uBE68\uAC04\uC0C9 \uBB38\uC0DD\uC131"
+  Description: 
+  Category: 0
+  Type: 3
+  TargetId: Door_3
+  CorrectAction: 0
+  UseRandomTarget: 0
+  RandomTargetIds:
+  - 
+  Prefab: {fileID: 770841304550234986, guid: 1acc8e3d527e8e04f957634499f5727f, type: 3}
+  Timing: 0

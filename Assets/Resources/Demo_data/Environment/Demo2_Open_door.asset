@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6975f05c13063e4ea3796ddd55eed35, type: 3}
+  m_Name: Demo2_Open_door
+  m_EditorClassIdentifier: 
+  Id: doors
+  DisplayName: "\uC5F4\uB9B0"
+  Description: 
+  availableCommands:
+  - {fileID: 11400000, guid: 6a99f8f82b6b31d40acdb2aed17ea8f0, type: 2}
+  availableAnomalies:
+  - {fileID: 11400000, guid: 23d5b1a1dea3bb04eaf4bab4181f7fec, type: 2}
+  - {fileID: 11400000, guid: 0c866257a0ca67e4f9a8661d3012f52f, type: 2}
+  noteSpawnId: Note

@@ -35471,6 +35471,22 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: e2684efb44b2bc840b3890bc70ce51df, type: 2}
     - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: zoneBindings.Array.data[2].zone
+      value: 
+      objectReference: {fileID: 11400000, guid: 0d2fc412579cdee419236cd21998a4e8, type: 2}
+    - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: zoneBindings.Array.data[3].zone
+      value: 
+      objectReference: {fileID: 11400000, guid: 0b4229ffe6933944fb5540873bcb5059, type: 2}
+    - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: zoneBindings.Array.data[4].zone
+      value: 
+      objectReference: {fileID: 11400000, guid: fa16dbf2b7eb9c640b6258328e916d5b, type: 2}
+    - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
+      propertyPath: zoneBindings.Array.data[5].zone
+      value: 
+      objectReference: {fileID: 11400000, guid: 31455f64433fd7c4da2671a3e9534a3f, type: 2}
+    - target: {fileID: 7102892160429383847, guid: 962469f18979d8c49be9010b2d36642a, type: 3}
       propertyPath: zoneBindings.Array.data[0].noteSpawner
       value: 
       objectReference: {fileID: 1640264785}

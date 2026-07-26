@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e361e52b991223647939c60a3f94467c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerAction: 5
+  playerAction: 22
   roundManager: {fileID: 0}
 --- !u!114 &161428384143690256
 MonoBehaviour:

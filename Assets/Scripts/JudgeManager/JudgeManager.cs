@@ -103,17 +103,18 @@ public class JudgeManager
     {
         RoundResult result = new();
 
+        Debug.Log("[JudgeTimeout]판정실행");
         if (command.TimeoutResult == TimeoutResult.Success)
         {
             result.IsSuccess = true;
             result.FailType = FailType.None;
-
+            Debug.Log("[JudgeTimeout]시간초과로 성공");
             return result;
         }
 
         result.IsSuccess = false;
         result.FailType = FailType.Timeout;
-
+        Debug.Log("[JudgeTimeout]시간초과로 실패");
         return result;
     }
 
@@ -124,6 +125,7 @@ public class JudgeManager
         RoundResult result = new RoundResult();
 
         CommandData command = round.Command;
+        Debug.Log("[Judge]판정실행");
         if (decision.IsTimeout &&
         decision.ElapsedTime >= command.TimeLimit)
         {

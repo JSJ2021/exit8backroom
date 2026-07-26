@@ -566,6 +566,7 @@ public class RoundManager : MonoBehaviour
             judgeManager.Judge(
                 currentRound,
                 decision);
+        Debug.Log("[SubmitDecision]"+result.IsSuccess+"," + result.FailType);
         if (!result.IsSuccess &&
             result.FailType == FailType.None)
         {
@@ -611,20 +612,20 @@ public class RoundManager : MonoBehaviour
         /*
          * 판정 성공
          */
-        if (result.IsSuccess)
+        if (result.IsSuccess) // 성공
         {
             /*
              * 시작 출구 커맨드는 판정 성공만으로 끝나지 않는다.
              * 실제 출구에 들어가야 성공이다.
              */
-            if (isCommandStartExit)
-            {
-                Debug.Log(
-                    "[JUDGE] OnCommandStart 커맨드의 성공 판정을 " +
-                    "보류합니다. 출구 진입을 기다립니다.");
+            //if (isCommandStartExit)
+            //{
+            //    Debug.Log(
+            //        "[JUDGE] OnCommandStart 커맨드의 성공 판정을 " +
+            //        "보류합니다. 출구 진입을 기다립니다.");
 
-                return;
-            }
+            //    return;
+            //}
 
             if (!TryBeginResolution(
                     "JudgeSuccess"))
@@ -658,7 +659,7 @@ public class RoundManager : MonoBehaviour
             return;
         }
 
-        OnRoundFail(result);
+        OnRoundFail(result); // 실패
     }
     public void Submit(PlayerAction action)
     {
@@ -681,7 +682,7 @@ public class RoundManager : MonoBehaviour
         Debug.Log("유저행동:"+action.ToString());
         SubmitDecision(decision);
     }
-    private void HandleTimeout()
+    private void HandleTimeout() // 시간 초과 처리
     {
         if (!isTimerRunning)
             return;
@@ -717,6 +718,11 @@ public class RoundManager : MonoBehaviour
          * 시작 출구 커맨드는 제한 시간 안에
          * 출구로 나가지 못하면 무조건 실패한다.
          */
+        Debug.Log(
+            $"[TIMEOUT] " +
+            $"Round={CurrentRoundNumber}, " +
+            $"Command={currentRound.Command.name}, " +
+            $"ExitMode={currentRound.Command.ExitMode}");
         if (currentRound.Command.ExitMode ==
             CommandExitMode.OnCommandStart)
         {
@@ -1065,7 +1071,7 @@ public class RoundManager : MonoBehaviour
         }
     }
 
-    private void StartFailureSequence(
+    private void StartFailureSequence( // 실패 루틴
     string failureReason)
     {
         if (State.FlowState ==

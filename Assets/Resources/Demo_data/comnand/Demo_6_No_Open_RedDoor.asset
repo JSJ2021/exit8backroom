@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54d3ab8085a65904d8b77a4e9cf00650, type: 3}
+  m_Name: Demo_6_No_Open_RedDoor
+  m_EditorClassIdentifier: 
+  Id: No_Open_RedDoor
+  DisplayName: "\uBE68\uAC04\uBB38\uC744 \uC5F4\uC9C0\uB9C8\uC138\uC694."
+  Description: "\uBE68\uAC04\uBB38\uC744 \uC5F4\uC9C0\uB9D0\uACE0 \uD0C8\uCD9C\uD574\uC57C\uD569\uB2C8\uB2E4."
+  RuleType: 1
+  CorrectAction: 22
+  ForbiddenAction: 5
+  TimeLimit: 10
+  TimeoutResult: 1
+  ObjectType: 0
+  TargetId: Door_3
+  Prefab: {fileID: 8241207817815033026, guid: db2356db94861bd4e9a48bb9b3a820ba, type: 3}
+  ExitMode: 0
+  UseCustomExit: 1
+  ExitCreateType: 1
+  ExitSpawnId: Door_5
+  ExitTargetId: Door_5
+  ExitPrefabOverride: {fileID: 770841304550234986, guid: 1ed92773bbeeeb340a90c5e255612f44, type: 3}
